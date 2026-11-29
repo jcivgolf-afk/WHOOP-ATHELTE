@@ -373,6 +373,9 @@ protocolo de semana de torneo de abajo.
 | **Análisis de sangre** (lista para el médico y resultados) | `data/analisis_sangre.md` |
 | Reporte de control del cuerpo | `python3 scripts/reporte_cuerpo.py` |
 | **Calendario de torneos 2027** | `data/calendario_2027.csv` |
+| **Su calendario objetivo 2027** | `data/calendario_2027_jose.csv` |
+| **Curva de rendimiento** | `python3 scripts/curva_rendimiento.py` → `dashboard/forma.csv` |
+| **Curva planeada** | `dashboard/plan_forma.csv` |
 | **Datos de golf** (leaderboards, calendarios, perfiles) | `sports-skills golf ...` — ver sección 18 |
 | Hoja compartida en claude.ai | https://claude.ai/artifact/AXaYE6g5cHLhLAGPqpBp3a |
 | **Centro de Mando** (tablero interactivo) | https://claude.ai/artifact/838FvtGvKxk9Gofvt3XwoV |
@@ -433,8 +436,9 @@ Qué hacer cuando llegue un export nuevo de WHOOP:
 4. Mantén el diseño: no lo rediseñes cada semana. Se agrega una sección cuando hay algo nuevo que ver
    (resultado del medio maratón, FTP, análisis de sangre, estadísticas de golf).
 
-Secciones que ya tiene: estado de hoy con tendencia de 30 días, cuenta regresiva, zonas al correr por mes,
-HRV y FC en reposo a 90 días, recuperación diaria, minutos por deporte, metas, carreras, plan y suplementos.
+Secciones que ya tiene: estado de hoy con tendencia de 30 días, cuenta regresiva, **curva de rendimiento**,
+**la ruta a la tarjeta**, zonas al correr por mes, HRV y FC en reposo a 90 días, recuperación diaria,
+minutos por deporte, metas, carreras, plan, **calendario 2027** y suplementos.
 
 ### Revisión semanal (domingos)
 - Km y minutos de la semana por zona, días en rojo, HRV y FC en reposo promedio, sesiones hechas vs planeadas,
@@ -577,3 +581,51 @@ sports-skills golf get_news --tour=pga
 ### Red
 Necesita estos hosts, ya abiertos en el entorno `WHOOP-ATHLETE`:
 `site.api.espn.com`, `site.web.api.espn.com`, `sports.core.api.espn.com`, `www.espn.com`.
+
+---
+
+## 19. La curva de rendimiento
+
+José quiere un plan de élite. La curva es la herramienta: deja de adivinar y permite **decidir el día**
+en que llega fresco a competir.
+
+### Las tres cifras
+Se calculan con `scripts/curva_rendimiento.py` sobre el **esfuerzo diario de WHOOP**:
+
+| Cifra | Qué es | Cómo se lee |
+| --- | --- | --- |
+| **Condición** | Promedio exponencial de 42 días del esfuerzo. Lo construido. | Sube despacio, baja despacio. Es su motor. |
+| **Fatiga** | Promedio exponencial de 7 días. Lo que trae encima. | Sube y baja rápido. |
+| **Forma** | Condición menos fatiga. | **Entre +3 y +6 es la zona de competir.** Negativa = cargado. |
+
+**Dos honestidades que nunca se le esconden:**
+1. El esfuerzo de WHOOP es una escala 0–21 **logarítmica**, no es TSS de potencia. Estos números son un
+   **índice relativo suyo**: sirven para su tendencia y para decidir cuándo afinar. **No se comparan con
+   los de otro atleta**, y no se le presentan como si fueran CTL de un medidor de potencia.
+2. **Le faltan días de datos.** En la ventana de agosto a noviembre, **14%** de los días no tienen registro
+   de WHOOP. Esos días se rellenan con la mediana de los 14 anteriores y se marcan como estimados.
+   Rellenarlos con cero hundía la curva y mentía.
+
+### Lo primero que hay que arreglar
+**Traer el WHOOP todos los días y sincronizarlo.** Sin eso la curva no se puede afinar, y afinar es
+exactamente lo que da la tarjeta. Si en el próximo export siguen faltando días, hay que decírselo.
+
+### Estado al 29 de noviembre de 2026
+- Condición **12.9** · fatiga **12.4** · forma **+0.5**.
+- Su máximo de condición desde agosto fue **13.9** (10 de agosto).
+- El plan la lleva a **15.3 el 10 de enero**, el punto más alto de la temporada, y después la sostiene.
+- La forma planeada toca **+5.5 en la semana del Q School**: el punto más alto del año.
+
+### Cómo se desarrolla "poco a poco" (en este orden)
+1. **Cerrar los huecos de datos.** Un mes completo de WHOOP sin días estimados.
+2. **Meter el golf a la curva.** Hoy solo mide carga física. Falta la carga de golf: hoyos jugados,
+   bolas pegadas, horas de juego corto. Cuando José empiece a reportarlo, se agrega como serie.
+3. **Validarla contra resultados.** Anotar su score y cómo se sintió cada ronda, y ver con qué forma
+   jugó bien. Ahí la curva deja de ser teoría y se vuelve **su** curva.
+4. **Velocidad de bastón.** Si consigue un launch monitor, es el marcador que conecta el gym con el golf.
+5. **Recalibrar las fases** con lo que salga del medio maratón del 13 de diciembre y de la prueba de FTP del 16.
+
+### Regla de uso
+Antes de programar una semana de competencia, se mira la forma proyectada. Si para el lunes del qualifier
+va a estar por debajo de +2, se baja la carga del jueves y del viernes anteriores. **La forma se gana
+quitando, no agregando.**
