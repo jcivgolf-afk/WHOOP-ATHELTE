@@ -43,8 +43,11 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
 
 ### Estatus
 - Golfista profesional con ranking mundial **OWGR**: lugar 993 (agosto 2026).
+- **No tiene status en ninguna gira profesional.** Sacar status **es la meta**, no un punto de partida.
+  Juega por la puerta de atrás: Q School y Monday Qualifiers.
 - Casi dos décadas de golf competitivo en México.
-- **Meta de carrera: ser el #1 del mundo en los próximos 16 años.** Meta a corto plazo: llegar pronto a la élite.
+- **Meta de carrera: ser el #1 del mundo en los próximos 16 años.** Meta a corto plazo: **tarjeta de
+  PGA Tour Americas en el Q School de marzo de 2027.**
 - Fundador de **Golf in México (GIM)**, plataforma editorial en inglés sobre el golf mexicano. Patrocinado por
   **Atlética**. Ligado a la escena de golf de San Miguel de Allende.
 
@@ -54,9 +57,14 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
   - 22–25 oct: torneo en Johannesburgo, Sudáfrica. **Falló el corte por 1 golpe** (con jet lag de 8 h y altitud de ~1,750 m).
   - 3–7 nov: torneo. 12 nov: otro torneo.
   - Hasta enero 2027 **no puede jugar torneos sancionados por el PGA**.
-- **2027:**
-  - La **temporada fuerte empieza en enero 2027**: tiene que llegar al cien.
-  - Regresa a los **Monday Qualifiers** con calendario completo (PGA Tour, Korn Ferry Tour, PGA Tour Americas).
+- **2027 — el plan real:**
+  - **Enero y febrero: campaña de Monday Qualifiers** del PGA Tour y del Korn Ferry Tour. Quiere jugar
+    todos los que pueda. Cada Monday es **un torneo de 18 hoyos** donde hay que firmar bajo par o te vas a casa.
+  - **MARZO: Q School de PGA Tour Americas, 72 hoyos. ESTE ES EL PICO DE LA TEMPORADA.**
+    Pasan los 25 mejores y los empatados en el 25: eso da la tarjeta. Todo lo demás se subordina a esto.
+  - **22–25 de abril: Brazil Open**, arranque de la temporada de PGA Tour Americas si saca la tarjeta.
+  - Su calendario objetivo: **`data/calendario_2027_jose.csv`**. Calendario completo de los circuitos
+    grandes: `data/calendario_2027.csv`.
   - Fase prioritaria: la **"Mexico Window"**, con los qualifiers de VidantaWorld y del World Wide Technology Championship.
   - **Calendario 2027 completo: `data/calendario_2027.csv`** (70 torneos: 37 del PGA Tour y 33 del DP World Tour,
     con fechas e ID de ESPN). Se trae con `sports-skills golf get_schedule --tour=pga|eur --year=2027`.
@@ -76,6 +84,27 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
 - Coach de swing: 
 - Fisioterapeuta / preparador físico: 
 - Caddie: 
+
+### Cuántos Monday Qualifiers hay de verdad (enero–febrero 2027)
+Él dijo "todos los que pueda". Hay que ser honesto con el número: **en el PGA Tour salen unos 4**, no diez.
+La mitad de los torneos de arranque son de **campo limitado** (signature events, o solo ganadores) y
+**no tienen qualifier abierto**.
+
+| Lunes | Qualifier para | Zona |
+| --- | --- | --- |
+| 18 ene | The American Express | California |
+| 8 feb | WM Phoenix Open | Arizona |
+| 15 feb | Evento adicional (campo opuesto al Genesis) | por confirmar |
+| 22 feb | Cognizant Classic | Florida |
+
+Sin qualifier abierto, muy probablemente: **The Sentry** (solo ganadores), **AT&T Pebble Beach** y
+**The Genesis Invitational** (campo limitado). Las designaciones cambian cada año: **hay que confirmarlas
+con el Tour**, no darlas por buenas de esta tabla.
+
+El **Korn Ferry Tour** en enero y febrero está **en Latinoamérica**: Bahamas (14 ene), Bogotá (~11 feb,
+a 2,640 m de altitud), Panamá (~15 feb) y Buenos Aires (~22 feb). Es otro continente que el swing del
+PGA Tour. **No se pueden perseguir los dos.** Y falta confirmar si esos eventos internacionales ofrecen
+qualifier abierto para alguien sin status.
 
 ### Lecciones de torneos (aprendidas)
 - **Semana de torneo = nada de gym pesado.** José siempre había cargado pesado en semana de torneo porque siente que
@@ -145,14 +174,15 @@ Corregir esto es la palanca número uno para su VO2max, su recuperación y su go
 ## 6. Metas
 
 ### Golf
-- Llegar al cien a la temporada de **enero 2027** y a los Monday Qualifiers.
-- Largo plazo: élite y #1 del mundo.
+1. **Sacar la tarjeta de PGA Tour Americas en el Q School de marzo de 2027.** Es la meta del año.
+2. Pasar el mayor número posible de los ~4 Monday Qualifiers de enero y febrero, **sin quemarse para marzo**.
+3. Largo plazo: élite y #1 del mundo.
 
 ### Físicas (al servicio del golf)
 | Meta | Fecha | Estado |
 | --- | --- | --- |
-| **Cero días en rojo de WHOOP al mes** | marzo 2027 | 2 en nov 2026 |
-| **VO2max 62** | marzo 2027 | 58 en nov 2026 |
+| **Cero días en rojo de WHOOP al mes** | marzo 2027 (mes del Q School) | 2 en nov 2026 |
+| **VO2max 62** | **28 de feb 2027** (se adelantó: marzo es el Q School, no mes de construir) | 58 en nov 2026 |
 | Medio maratón Rock 'n' Roll CDMX | 13 dic 2026 | ver sección 7 |
 | 5k en 21:40 (~4:20/km) | en 12–18 meses (eligió el camino largo, sin atajos) | 26:48 |
 | Ganar masa muscular y fuerza | continuo | — |
@@ -191,8 +221,27 @@ Meta de fondo: convertirse en un "súper atleta", siempre con el golf como prior
 | --- | --- | --- |
 | Construcción | hasta 13 dic 2026 | Medio maratón + fuerza; golf diario |
 | Transición | 14–20 dic 2026 | Recuperación, prueba de FTP, revisión de datos |
-| Pretemporada de golf | 21 dic 2026 – inicio de temporada | Potencia, velocidad, movilidad, base aeróbica en Z2 |
-| Temporada | enero 2027 en adelante | Mantener fuerza y potencia, aeróbico de mantenimiento, todo alrededor de los torneos |
+| **Pretemporada** | 21 dic 2026 – 10 ene 2027 | **Última ventana para construir de verdad.** Potencia, velocidad de bastón, movilidad, base aeróbica en Z2, volumen de golf. |
+| **Campaña de Mondays** | 11 ene – 28 feb 2027 | **Mantener, no construir.** Cada lunes es día de competencia. |
+| **PICO: Q School** | marzo 2027 | Afinar. Nada nuevo. Todo para aguantar 72 hoyos. |
+| Temporada | desde 22 abr 2027 | Mantener fuerza y potencia, aeróbico de mantenimiento, todo alrededor de los torneos |
+
+### La semana en la campaña de Mondays (enero–febrero)
+**Su semana de gym se tiene que voltear.** Hoy entrena lunes, miércoles y viernes. Si el lunes es día de
+competencia, cargar pesado el viernes y el domingo es cargar pesado a 48 y 72 horas del tiro de salida.
+
+| Día | Qué |
+| --- | --- |
+| **Lunes** | **Monday Qualifier.** 18 hoyos a matar o morir. Antes: 10–15 min de movilidad y ligas. Nada de gym en la mañana. |
+| Martes | Si pasó: ronda de práctica. Si no pasó: **gym pesado, el único de la semana** (pierna incluida) + viaje. |
+| Miércoles | Gym de potencia rotacional y tren superior. Golf técnico. |
+| Jueves | Golf. Aeróbico de calidad corto, o bici Z2. |
+| Viernes | Golf y juego corto. **Sin pierna pesada.** |
+| Sábado | Golf. Fondo suave en Z2 si la recuperación está en verde. |
+| Domingo | Viaje al qualifier. Solo movilidad y activación. Dormir. |
+
+Si pasa el qualifier y juega el torneo de jueves a domingo, **esa semana no hay gym pesado**: se aplica el
+protocolo de semana de torneo de abajo.
 
 ### Semana normal (sin torneo)
 - Golf lunes a sábado.
@@ -422,6 +471,11 @@ HRV y FC en reposo a 90 días, recuperación diaria, minutos por deporte, metas,
 - [x] Calendario de torneos 2027 (hecho: `data/calendario_2027.csv`). Falta: **sedes** (ESPN no las da en el
   calendario) y las **fechas de otoño 2027**, que el PGA Tour todavía no publica
 - [ ] Estado del hombro izquierdo y restricciones
+- [ ] **Fechas y sedes oficiales del Q School 2027 de PGA Tour Americas** (en 2026: registro abrió el 12 de
+      enero, cerró el 6 de febrero, se jugó en marzo). Revisar `qualifying.pgatourhq.com` en enero.
+- [ ] Confirmar con el Tour qué torneos de enero y febrero 2027 tienen **qualifier abierto**
+- [ ] Confirmar si los eventos del Korn Ferry Tour en Latinoamérica ofrecen qualifier abierto sin status
+- [ ] Registro de jugador para open qualifying del PGA Tour (BlueGolf / pgatourhq), si no lo tiene vigente
 - [ ] Resultados de análisis de sangre (lista en `data/analisis_sangre.md`)
 - [ ] Confirmar certificación antidopaje (NSF for Sport / Informed Sport) de creatina, magnesio, LMNT y Maurten
 - [ ] Marcas y lotes de cada suplemento que usa hoy
