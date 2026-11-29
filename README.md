@@ -45,3 +45,16 @@ python3 scripts/reporte_cuerpo.py
 ```
 
 **No tienes que llenar nada a mano.** Dime qué tomaste, cuánto pesas o qué te duele y yo lo anoto.
+
+## Centro de Mando (tablero interactivo)
+
+https://claude.ai/artifact/838FvtGvKxk9Gofvt3XwoV
+
+Se actualiza en cada sesión con datos nuevos. Las fuentes del tablero se generan con:
+
+```
+python3 scripts/generar_tablero.py
+```
+
+Eso escribe los CSV en `dashboard/`, que es lo que se sube al tablero. `dashboard/index.html` es
+una copia de la página del tablero, para tener historial en git.

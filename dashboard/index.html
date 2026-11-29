@@ -1,0 +1,896 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* Consola HUD: banda de estado arriba, modulos con esquinas marcadas, graficas a lo ancho */
+.hud{
+  --hud-accent:#0e7490;
+  --hud-line:rgba(14,116,144,.34);
+  --hud-soft:rgba(14,116,144,.09);
+  --hud-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  font-family:var(--font-anthropic-sans);
+  color:var(--color-fg);
+  display:flex;flex-direction:column;gap:var(--cds-gap-xl);
+}
+@media (prefers-color-scheme:dark){
+  .hud{--hud-accent:#22d3ee;--hud-line:rgba(34,211,238,.30);--hud-soft:rgba(34,211,238,.07);}
+}
+.hud b{font-weight:var(--cds-font-weight-medium)}
+.hud-label{
+  font-family:var(--hud-mono);font-size:var(--cds-font-size-caption);
+  text-transform:uppercase;letter-spacing:.09em;color:var(--color-fg-muted);
+}
+.hud-eyebrow{
+  display:flex;align-items:center;gap:.5em;flex-wrap:wrap;
+  font-family:var(--hud-mono);font-size:var(--cds-font-size-caption);
+  text-transform:uppercase;letter-spacing:.13em;color:var(--color-fg-muted);
+}
+.hud-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--hud-accent);
+  box-shadow:0 0 0 3px var(--hud-soft);flex:none;
+}
+@media (prefers-reduced-motion:no-preference){
+  .hud-dot{animation:hud-pulse 2.4s var(--cds-ease-out) infinite}
+  @keyframes hud-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+}
+.hud-head{position:relative;border-bottom:1px solid var(--hud-line);padding-bottom:var(--cds-pad-lg);overflow:hidden}
+.hud-head::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--hud-accent),transparent);opacity:.7;
+}
+.hud-title{
+  font-family:var(--font-anthropic-serif);font-weight:400;
+  font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.04;margin:.35em 0 .3em;text-wrap:balance;
+}
+.hud-lede{margin:0;max-width:62ch;font-size:var(--cds-font-size-body);line-height:1.55}
+.hud-stamp{margin-top:var(--cds-gap-md);font-family:var(--hud-mono);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);letter-spacing:.04em}
+
+.hud-sec{display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0}
+.hud-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0;text-wrap:balance}
+.hud-note{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5;max-width:70ch}
+
+.hud-grid{display:grid;gap:var(--cds-gap-md);min-width:0}
+.hud-grid-4{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
+.hud-grid-2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+
+.hud-mod{
+  position:relative;background:var(--color-panel);border:1px solid var(--color-border-line);
+  border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0;
+}
+.hud-mod::before,.hud-mod::after{
+  content:"";position:absolute;width:11px;height:11px;pointer-events:none;
+  border-color:var(--hud-line);border-style:solid;border-width:0;
+}
+.hud-mod::before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px;border-top-left-radius:var(--cds-radius)}
+.hud-mod::after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:var(--cds-radius)}
+
+.hud-big{
+  font-family:var(--font-anthropic-serif);font-weight:400;font-variant-numeric:tabular-nums;
+  font-size:var(--cds-font-size-title);line-height:1.05;margin:.18em 0 .1em;
+}
+.hud-unit{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-left:.25em}
+.hud-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums;line-height:1.5}
+.hud-delta{font-family:var(--hud-mono);font-variant-numeric:tabular-nums}
+.hud-delta[data-tono="ok"]{color:var(--color-ok)}
+.hud-delta[data-tono="bad"]{color:var(--color-bad)}
+.hud-spark{margin-top:var(--cds-gap-sm);height:34px;min-width:0}
+.hud-pill{
+  display:inline-flex;align-items:center;gap:.4em;border:1px solid var(--color-border-line);
+  border-radius:999px;padding:.12em .6em;font-family:var(--hud-mono);
+  font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.07em;
+}
+.hud-pill[data-tono="ok"]{color:var(--color-ok);border-color:var(--color-ok)}
+.hud-pill[data-tono="warn"]{color:var(--color-warn);border-color:var(--color-warn)}
+.hud-pill[data-tono="bad"]{color:var(--color-bad);border-color:var(--color-bad)}
+
+.hud-count{display:grid;gap:var(--cds-gap-sm);grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+  border:1px solid var(--hud-line);border-radius:var(--cds-radius);
+  background:var(--hud-soft);padding:var(--cds-pad-md)}
+.hud-count-cell{padding:var(--cds-pad-xs) var(--cds-pad-sm);min-width:0}
+.hud-count-num{font-family:var(--hud-mono);font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-heading);line-height:1.1}
+.hud-count-lab{font-family:var(--hud-mono);font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.07em;color:var(--color-fg-muted);margin-top:.2em;line-height:1.35}
+
+.hud-chart{position:relative;min-height:230px;min-width:0}
+.hud-chart-sm{min-height:200px}
+.hud-chart svg{display:block;max-width:100%}
+.hud-chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--hud-mono)}
+.hud-chart .axis line,.hud-chart .axis path{stroke:var(--cds-chart-axis)}
+.hud-tip{
+  position:absolute;pointer-events:none;opacity:0;transition:opacity .1s linear;
+  background:var(--cds-surface-popover);border:1px solid var(--cds-border);
+  box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);
+  padding:var(--cds-pad-sm);font-size:var(--cds-font-size-caption);
+  font-variant-numeric:tabular-nums;z-index:4;max-width:200px;line-height:1.45;
+}
+.hud-tip b{display:block;font-family:var(--hud-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--cds-text-secondary);font-weight:400;margin-bottom:.2em}
+.hud-legend{display:flex;flex-wrap:wrap;gap:.4em var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-family:var(--hud-mono);text-transform:uppercase;letter-spacing:.06em}
+.hud-legend span{display:inline-flex;align-items:center;gap:.4em}
+.hud-key{width:10px;height:10px;border-radius:2px;flex:none}
+
+.hud-scroll{overflow-x:auto;min-width:0}
+.hud-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.hud-table th,.hud-table td{text-align:left;padding:.5em .7em;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.hud-table th{font-family:var(--hud-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--color-fg-muted);font-weight:400}
+.hud-table td.num,.hud-table th.num{text-align:right}
+.hud-table tbody tr:last-child td{border-bottom:0}
+.hud-table td.wrap{white-space:normal;min-width:13rem}
+.hud-row-hoy td{background:var(--hud-soft)}
+
+.hud-meta-row{display:flex;flex-direction:column;gap:.35em;padding:var(--cds-pad-md) 0;border-bottom:1px solid var(--color-border-line)}
+.hud-meta-row:last-child{border-bottom:0}
+.hud-meta-top{display:flex;justify-content:space-between;gap:var(--cds-gap-md);align-items:baseline;flex-wrap:wrap}
+.hud-meta-name{font-size:var(--cds-font-size-body)}
+.hud-meta-val{font-family:var(--hud-mono);font-variant-numeric:tabular-nums;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.hud-bar{height:7px;border-radius:999px;background:var(--cds-chart-grid);overflow:hidden}
+.hud-bar-fill{height:100%;border-radius:999px;background:var(--hud-accent)}
+
+.hud-foot{border-top:1px solid var(--hud-line);padding-top:var(--cds-pad-md);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.55}
+.hud-foot details{margin-top:var(--cds-gap-sm)}
+.hud-foot summary{cursor:pointer;font-family:var(--hud-mono);text-transform:uppercase;letter-spacing:.07em}
+.hud-foot ul{margin:.6em 0 0;padding-left:1.2em}
+.hud-foot li{margin-bottom:.35em}
+</style>
+
+<div class="hud">
+
+  <header class="hud-head" id="encabezado">
+    <div class="hud-eyebrow"><span class="hud-dot"></span>Sistema activo · José Islas · Golfista profesional</div>
+    <h1 class="hud-title">Centro de Mando</h1>
+    <p class="hud-lede">Recuperación de hoy en <b data-draw="lede-rec" data-source="estado" data-field="hoy" data-where="metrica=recuperacion">—</b>% y HRV en <b data-draw="lede-hrv" data-source="estado" data-field="hoy" data-where="metrica=hrv">—</b> ms, contra tu mejor marca de 144 de julio y agosto. Lo que sigue frenando todo: solo <b data-draw="lede-z2" data-source="zonas" data-field="z2" data-where="mes=2026-11">—</b>% del tiempo que corriste este mes cayó en zona 2.</p>
+    <div class="hud-stamp">WHOOP · San Antonio, TX · últimos datos: <time data-draw="sello" data-source="fecha_datos">—</time></div>
+  </header>
+
+  <section class="hud-sec" id="estado-hoy">
+    <h2 class="hud-h2">Estado de hoy</h2>
+    <p class="hud-note">Cada número es del último día con datos. Debajo, el promedio de los 7 días anteriores y la diferencia contra él. La línea es la tendencia de 30 días.</p>
+    <div class="hud-grid hud-grid-4">
+
+      <article class="hud-mod" id="tile-recuperacion">
+        <div class="hud-label">Recuperación</div>
+        <div class="hud-big dash-skeleton" data-draw="v-rec" data-source="estado" data-field="hoy" data-where="metrica=recuperacion">—</div>
+        <div class="hud-sub">base 7 d <b data-draw="b-rec" data-source="estado" data-field="base7" data-where="metrica=recuperacion">—</b> · <span class="hud-delta" data-draw="d-rec" data-source="estado" data-field="delta" data-where="metrica=recuperacion">—</span></div>
+        <div class="hud-spark" data-draw="sp-rec" data-source="diario"></div>
+      </article>
+
+      <article class="hud-mod" id="tile-hrv">
+        <div class="hud-label">HRV</div>
+        <div class="hud-big dash-skeleton" data-draw="v-hrv" data-source="estado" data-field="hoy" data-where="metrica=hrv">—</div>
+        <div class="hud-sub">base 7 d <b data-draw="b-hrv" data-source="estado" data-field="base7" data-where="metrica=hrv">—</b> · <span class="hud-delta" data-draw="d-hrv" data-source="estado" data-field="delta" data-where="metrica=hrv">—</span> · meta 144</div>
+        <div class="hud-spark" data-draw="sp-hrv" data-source="diario"></div>
+      </article>
+
+      <article class="hud-mod" id="tile-fc">
+        <div class="hud-label">FC en reposo</div>
+        <div class="hud-big dash-skeleton" data-draw="v-fc" data-source="estado" data-field="hoy" data-where="metrica=fc_reposo">—</div>
+        <div class="hud-sub">base 7 d <b data-draw="b-fc" data-source="estado" data-field="base7" data-where="metrica=fc_reposo">—</b> · <span class="hud-delta" data-draw="d-fc" data-source="estado" data-field="delta" data-where="metrica=fc_reposo">—</span> · meta 47.5</div>
+        <div class="hud-spark" data-draw="sp-fc" data-source="diario"></div>
+      </article>
+
+      <article class="hud-mod" id="tile-sueno">
+        <div class="hud-label">Sueño</div>
+        <div class="hud-big dash-skeleton" data-draw="v-sue" data-source="estado" data-field="hoy" data-where="metrica=sueno_h">—</div>
+        <div class="hud-sub">base 7 d <b data-draw="b-sue" data-source="estado" data-field="base7" data-where="metrica=sueno_h">—</b> · <span class="hud-delta" data-draw="d-sue" data-source="estado" data-field="delta" data-where="metrica=sueno_h">—</span> · meta 7.5</div>
+        <div class="hud-spark" data-draw="sp-sue" data-source="diario"></div>
+      </article>
+
+    </div>
+
+    <div class="hud-count" id="cuenta-regresiva" aria-label="Cuenta regresiva">
+      <div class="hud-count-cell"><div class="hud-count-num" data-draw="c-ensayo">—</div><div class="hud-count-lab">días al ensayo de 16 km</div></div>
+      <div class="hud-count-cell"><div class="hud-count-num" data-draw="c-carrera">—</div><div class="hud-count-lab">días al medio maratón</div></div>
+      <div class="hud-count-cell"><div class="hud-count-num" data-draw="c-ftp">—</div><div class="hud-count-lab">días a la prueba de FTP</div></div>
+      <div class="hud-count-cell"><div class="hud-count-num" data-draw="c-temporada">—</div><div class="hud-count-lab">días al arranque de temporada</div></div>
+    </div>
+  </section>
+
+  <section class="hud-sec" id="zonas">
+    <h2 class="hud-h2">El hallazgo: corres demasiado fuerte en los días suaves</h2>
+    <p class="hud-note">Reparto del tiempo que pasaste corriendo, mes por mes. La zona 2 (pulso 138–152) es donde se construye la base aeróbica que te deja caminar cuatro rondas seguidas. Debería ser la mitad o más de tu tiempo corriendo; es la barra marcada.</p>
+    <div class="hud-legend" aria-hidden="true">
+      <span><i class="hud-key" data-key="z1"></i>Z1 107–137</span>
+      <span><i class="hud-key" data-key="z2"></i>Z2 138–152</span>
+      <span><i class="hud-key" data-key="z3"></i>Z3 153–167</span>
+      <span><i class="hud-key" data-key="z4"></i>Z4 168–182</span>
+      <span><i class="hud-key" data-key="z5"></i>Z5 183+</span>
+    </div>
+    <div class="hud-mod">
+      <div class="hud-chart" data-draw="g-zonas" data-source="zonas"></div>
+    </div>
+  </section>
+
+  <section class="hud-sec" id="tendencias">
+    <h2 class="hud-h2">Últimos 90 días</h2>
+    <p class="hud-note">Las líneas punteadas son tu mejor versión registrada: HRV 144 ms y FC en reposo 47.5 lpm, de julio y agosto de 2026.</p>
+    <div class="hud-grid hud-grid-2">
+      <article class="hud-mod">
+        <div class="hud-label">HRV · ms</div>
+        <div class="hud-chart hud-chart-sm" data-draw="g-hrv" data-source="diario"></div>
+      </article>
+      <article class="hud-mod">
+        <div class="hud-label">FC en reposo · lpm</div>
+        <div class="hud-chart hud-chart-sm" data-draw="g-fc" data-source="diario"></div>
+      </article>
+    </div>
+    <article class="hud-mod">
+      <div class="hud-label">Recuperación diaria · %</div>
+      <div class="hud-legend" aria-hidden="true">
+        <span><i class="hud-key" data-key="ok"></i>Verde 67+</span>
+        <span><i class="hud-key" data-key="warn"></i>Amarillo 34–66</span>
+        <span><i class="hud-key" data-key="bad"></i>Rojo menos de 34</span>
+      </div>
+      <div class="hud-chart" data-draw="g-rec" data-source="diario"></div>
+      <p class="hud-sub"><b data-draw="rojos" data-source="resumen30" data-field="valor" data-where="metrica=dias_rojo">—</b> días en rojo en los últimos 30. La meta es cero por mes para marzo de 2027.</p>
+    </article>
+  </section>
+
+  <section class="hud-sec" id="carga">
+    <h2 class="hud-h2">En qué se te fue el tiempo</h2>
+    <p class="hud-note">Minutos registrados por deporte en los últimos 30 días. El golf va primero en la jerarquía: todo lo demás existe para servirle.</p>
+    <article class="hud-mod">
+      <div class="hud-chart" data-draw="g-carga" data-source="carga"></div>
+    </article>
+  </section>
+
+  <section class="hud-sec" id="metas">
+    <h2 class="hud-h2">Metas</h2>
+    <p class="hud-note">Avance de cada meta física. La barra va de donde empezaste a donde quieres llegar.</p>
+    <div class="hud-mod">
+      <div data-draw="t-metas" data-source="metas"></div>
+    </div>
+  </section>
+
+  <section class="hud-sec" id="corridas">
+    <h2 class="hud-h2">Tus carreras</h2>
+    <p class="hud-note">Cada sesión de correr con distancia registrada en los últimos 120 días. La columna Z2 es el porcentaje de esa carrera que pasaste en zona 2.</p>
+    <div class="hud-mod">
+      <div class="hud-scroll">
+        <table class="hud-table" data-source="corridas" data-row-key="fecha">
+          <thead><tr>
+            <th data-field="fecha">Fecha</th>
+            <th class="num" data-field="km">Km</th>
+            <th class="num" data-field="minutos">Min</th>
+            <th class="num" data-field="ritmo_min_km">Ritmo</th>
+            <th class="num" data-field="fc_prom">FC prom</th>
+            <th class="num" data-field="fc_max">FC máx</th>
+            <th class="num" data-field="esfuerzo">Esfuerzo</th>
+            <th class="num" data-field="pct_z2">Z2</th>
+          </tr></thead>
+          <tbody data-draw="t-corridas"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="hud-sec" id="plan">
+    <h2 class="hud-h2">Lo que viene</h2>
+    <p class="hud-note">Plan día por día hasta el medio maratón del 13 de diciembre y la prueba de FTP del 16. El renglón marcado es hoy.</p>
+    <div class="hud-mod">
+      <div class="hud-scroll">
+        <table class="hud-table" data-source="plan" data-row-key="fecha">
+          <thead><tr>
+            <th data-field="fecha">Fecha</th>
+            <th class="wrap" data-field="sesion">Sesión</th>
+            <th class="num" data-field="km">Km</th>
+            <th class="wrap" data-field="objetivo">Objetivo</th>
+          </tr></thead>
+          <tbody data-draw="t-plan"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="hud-sec" id="suplementos">
+    <h2 class="hud-h2">Suplementación</h2>
+    <p class="hud-note">Tu protocolo actual. Sin sello NSF for Sport o Informed Sport, un producto no entra: vas al Q School del DP World Tour y un bote sin certificar es un riesgo de dopaje por contaminación.</p>
+    <div class="hud-mod">
+      <div class="hud-scroll">
+        <table class="hud-table" data-source="suplementos" data-row-key="suplemento">
+          <thead><tr>
+            <th data-field="suplemento">Suplemento</th>
+            <th data-field="dosis">Dosis</th>
+            <th class="wrap" data-field="cuando">Cuándo</th>
+            <th data-field="certificacion">Antidopaje</th>
+            <th data-field="estado">Estado</th>
+          </tr></thead>
+          <tbody data-draw="t-sup"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="hud-foot" id="notas">
+    <p>Los números vienen de tu export de WHOOP y de los archivos del repositorio. Son una copia fija: se actualizan cuando corres <code>WHOOP.command</code> y me mandas el archivo nuevo.</p>
+    <details>
+      <summary>Qué significa cada métrica</summary>
+      <ul>
+        <li><b>Recuperación:</b> qué tan listo estás para entrenar hoy, de 0 a 100. Verde 67+, amarillo 34–66, rojo menos de 34.</li>
+        <li><b>HRV:</b> variabilidad de tu frecuencia cardiaca. Más alto es mejor. Tu mejor marca registrada fue 152 ms el 28 de agosto de 2026.</li>
+        <li><b>FC en reposo:</b> pulso en descanso. Más bajo es mejor. Tu mejor marca fue 43 lpm.</li>
+        <li><b>Esfuerzo:</b> la carga del día según WHOOP, de 0 a 21.</li>
+        <li><b>Zonas:</b> Z1 107–137, Z2 138–152, Z3 153–167, Z4 168–182, Z5 183 o más.</li>
+      </ul>
+    </details>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const pFecha = d3.utcParse('%Y-%m-%d');
+  const fDia = (d) => d ? d.getUTCDate() + ' ' + MES[d.getUTCMonth()] : '';
+  const fMes = (s) => { const [a,m] = String(s).split('-'); return MES[+m-1] + " '" + a.slice(2); };
+  const n1 = d3.format('.1f');
+  const num = (v) => (v === '' || v === null || v === undefined) ? null : (Number.isFinite(+v) ? +v : null);
+  const prom = (xs) => { const v = xs.filter(Number.isFinite); return v.length ? d3.mean(v) : null; };
+
+  // Referencias fijas que eligio Jose: su mejor version de julio-agosto 2026 y sus metas.
+  const MEJOR = {recuperacion: 73, hrv: 144, fc_reposo: 47.5, sueno_h: 7.6};
+  const EVENTOS = [
+    ['c-ensayo', '2026-12-05'], ['c-carrera', '2026-12-13'],
+    ['c-ftp', '2026-12-16'], ['c-temporada', '2027-01-01']
+  ];
+  const MAS_ES_MEJOR = {recuperacion: true, hrv: true, fc_reposo: false, sueno_h: true};
+  const METRICAS = ['recuperacion','hrv','fc_reposo','sueno_h'];
+
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- calculos ---------- */
+
+  dash.calc('fecha_datos', {
+    title: 'Último día con datos',
+    description: 'La fecha más reciente del registro diario.',
+    inputs: ['diario'],
+    fn: (diario) => diario.length ? diario[diario.length - 1].fecha : null
+  });
+
+  dash.calc('estado', {
+    title: 'Hoy contra la base de 7 días',
+    description: 'Por métrica: el valor del último día, el promedio de los 7 días anteriores y la diferencia entre los dos.',
+    inputs: ['diario'],
+    fn: (diario) => {
+      if (!diario.length) return [];
+      const hoy = diario[diario.length - 1];
+      const antes = diario.slice(Math.max(0, diario.length - 8), diario.length - 1);
+      return METRICAS.map((m) => {
+        const v = num(hoy[m]);
+        const b = prom(antes.map((r) => num(r[m])));
+        return {
+          metrica: m,
+          hoy: v === null ? null : Math.round(v * 10) / 10,
+          base7: b === null ? null : Math.round(b * 10) / 10,
+          delta: (v === null || b === null) ? null : Math.round((v - b) * 10) / 10
+        };
+      });
+    }
+  });
+
+  dash.calc('resumen30', {
+    title: 'Resumen de 30 días',
+    description: 'Días en rojo y kilómetros corridos en los últimos 30 días con datos.',
+    inputs: ['diario', 'corridas'],
+    fn: (diario, corridas) => {
+      const ult = diario.slice(-30);
+      const rojos = ult.filter((r) => { const v = num(r.recuperacion); return v !== null && v < 34; }).length;
+      const corte = ult.length ? ult[0].fecha : '';
+      const km = d3.sum(corridas.filter((r) => r.fecha >= corte).map((r) => num(r.km) || 0));
+      return [
+        {metrica: 'dias_rojo', valor: rojos},
+        {metrica: 'km', valor: Math.round(km * 10) / 10}
+      ];
+    }
+  });
+
+  /* ---------- utilidades de dibujo ---------- */
+
+  function listo(el, src) {
+    if (src.status === 'loading') { el.textContent = '—'; return false; }
+    el.classList.remove('dash-skeleton');
+    if (src.status !== 'ok' || !src.data || (Array.isArray(src.data) && !src.data.length)) {
+      el.textContent = '—';
+      return false;
+    }
+    return true;
+  }
+
+  function fila(src, metrica) {
+    return (src.data || []).find((r) => r.metrica === metrica);
+  }
+
+  function tono(metrica, delta) {
+    if (delta === null || delta === undefined || Math.abs(delta) < 0.05) return null;
+    return (delta > 0) === MAS_ES_MEJOR[metrica] ? 'ok' : 'bad';
+  }
+
+  function tip(cont) {
+    const t = document.createElement('div');
+    t.className = 'hud-tip';
+    cont.appendChild(t);
+    return {
+      mostrar(html, x, y) {
+        t.innerHTML = '';
+        const b = document.createElement('b'); b.textContent = html.titulo; t.appendChild(b);
+        html.lineas.forEach((l) => { const d = document.createElement('div'); d.textContent = l; t.appendChild(d); });
+        t.style.opacity = '1';
+        const w = t.offsetWidth, h = t.offsetHeight, cw = cont.clientWidth;
+        t.style.left = Math.max(0, Math.min(cw - w, x - w / 2)) + 'px';
+        t.style.top = Math.max(0, y - h - 10) + 'px';
+      },
+      ocultar() { t.style.opacity = '0'; }
+    };
+  }
+
+  // Ancho del eje Y medido sobre el texto ya dibujado.
+  function anchoEje(g) {
+    let max = 0;
+    g.selectAll('text').each(function () {
+      const l = this.getComputedTextLength ? this.getComputedTextLength() : 0;
+      if (l > max) max = l;
+    });
+    return Math.ceil(max) + 12;
+  }
+
+  function lienzo(el, alto, etiqueta) {
+    el.replaceChildren();
+    const w = Math.max(220, el.clientWidth || 280);
+    const svg = d3.select(el).append('svg')
+      .attr('width', '100%').attr('height', alto)
+      .attr('viewBox', '0 0 ' + w + ' ' + alto)
+      .attr('role', 'img').attr('aria-label', etiqueta);
+    return {svg: svg, w: w, h: alto};
+  }
+
+  /* ---------- tarjetas de estado ---------- */
+
+  function tarjeta(nombre, metrica, campo) {
+    dash.draw(nombre, (el) => {
+      const src = dash.data('estado');
+      if (!listo(el, src)) return;
+      const r = fila(src, metrica);
+      const v = r ? r[campo] : null;
+      if (v === null || v === undefined) { el.textContent = '—'; return; }
+      if (campo === 'delta') {
+        el.textContent = (v > 0 ? '+' : '') + n1(v);
+        const t = tono(metrica, v);
+        if (t) el.setAttribute('data-tono', t); else el.removeAttribute('data-tono');
+      } else {
+        el.textContent = (metrica === 'sueno_h' || campo === 'base7') ? n1(v) : String(Math.round(v));
+      }
+    });
+  }
+
+  tarjeta('v-rec', 'recuperacion', 'hoy'); tarjeta('b-rec', 'recuperacion', 'base7'); tarjeta('d-rec', 'recuperacion', 'delta');
+  tarjeta('v-hrv', 'hrv', 'hoy');         tarjeta('b-hrv', 'hrv', 'base7');         tarjeta('d-hrv', 'hrv', 'delta');
+  tarjeta('v-fc', 'fc_reposo', 'hoy');    tarjeta('b-fc', 'fc_reposo', 'base7');    tarjeta('d-fc', 'fc_reposo', 'delta');
+  tarjeta('v-sue', 'sueno_h', 'hoy');     tarjeta('b-sue', 'sueno_h', 'base7');     tarjeta('d-sue', 'sueno_h', 'delta');
+
+  dash.draw('lede-rec', (el) => { const s = dash.data('estado'); if (!listo(el, s)) return; const r = fila(s, 'recuperacion'); el.textContent = r && r.hoy !== null ? String(Math.round(r.hoy)) : '—'; });
+  dash.draw('lede-hrv', (el) => { const s = dash.data('estado'); if (!listo(el, s)) return; const r = fila(s, 'hrv'); el.textContent = r && r.hoy !== null ? String(Math.round(r.hoy)) : '—'; });
+
+  dash.draw('lede-z2', (el) => {
+    const s = dash.data('zonas');
+    if (!listo(el, s)) return;
+    const r = s.data[s.data.length - 1];
+    el.textContent = r ? String(num(r.z2)) : '—';
+  });
+
+  dash.draw('sello', (el) => {
+    const s = dash.data('fecha_datos');
+    if (s.status === 'loading') { el.textContent = '—'; return; }
+    el.classList.remove('dash-skeleton');
+    const f = s.data ? pFecha(String(s.data)) : null;
+    el.textContent = f ? (f.getUTCDate() + ' de ' + ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][f.getUTCMonth()] + ' de ' + f.getUTCFullYear()) : '—';
+    if (s.data) el.setAttribute('datetime', String(s.data));
+  });
+
+  dash.draw('rojos', (el) => {
+    const s = dash.data('resumen30');
+    if (!listo(el, s)) return;
+    const r = fila(s, 'dias_rojo');
+    el.textContent = r ? String(r.valor) : '—';
+  });
+
+  /* ---------- cuenta regresiva (no viene de datos) ---------- */
+
+  EVENTOS.forEach(([nombre, iso]) => {
+    dash.draw(nombre, (el) => {
+      const hoy = new Date();
+      const h = Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+      const d = Math.round((pFecha(iso).getTime() - h) / 86400000);
+      el.textContent = d > 0 ? String(d) : (d === 0 ? 'HOY' : '—');
+    });
+  });
+
+  /* ---------- sparklines ---------- */
+
+  function spark(nombre, campo, masEsMejor) {
+    dash.draw(nombre, (el) => {
+      const src = dash.data('diario');
+      el.replaceChildren();
+      if (src.status !== 'ok' || !src.data.length) return;
+      el.classList.remove('dash-skeleton');
+      const datos = src.data.slice(-30)
+        .map((r) => ({f: pFecha(r.fecha), v: num(r[campo])}))
+        .filter((r) => r.f && r.v !== null);
+      if (datos.length < 2) return;
+      const w = Math.max(80, el.clientWidth || 120), h = 34, pad = 4;
+      const x = d3.scaleTime().domain(d3.extent(datos, (d) => d.f)).range([pad, w - pad]);
+      const y = d3.scaleLinear().domain(d3.extent(datos, (d) => d.v)).nice().range([h - pad, pad]);
+      const svg = d3.select(el).append('svg')
+        .attr('width', '100%').attr('height', h)
+        .attr('viewBox', '0 0 ' + w + ' ' + h)
+        .attr('role', 'img')
+        .attr('aria-label', 'Tendencia de 30 días');
+      svg.append('path')
+        .attr('d', d3.line().x((d) => x(d.f)).y((d) => y(d.v)).curve(d3.curveLinear)(datos))
+        .attr('fill', 'none').attr('stroke-width', 2).attr('stroke-linecap', 'round')
+        .style('stroke', dash.colors[0]);
+      const fin = datos[datos.length - 1];
+      svg.append('circle').attr('cx', x(fin.f)).attr('cy', y(fin.v)).attr('r', 4)
+        .style('fill', dash.colors[0])
+        .attr('stroke', css('--color-panel')).attr('stroke-width', 2);
+    });
+  }
+
+  spark('sp-rec', 'recuperacion', true);
+  spark('sp-hrv', 'hrv', true);
+  spark('sp-fc', 'fc_reposo', false);
+  spark('sp-sue', 'sueno_h', true);
+
+  /* ---------- barras apiladas de zonas ---------- */
+
+  dash.draw('g-zonas', {
+    mount: (el) => {
+      el.style.position = 'relative';
+      return tip(el);
+    },
+    update: (el, t) => {
+      const src = dash.data('zonas');
+      d3.select(el).selectAll('svg').remove();
+      if (src.status === 'loading') { return; }
+      el.classList.remove('dash-skeleton');
+      if (src.status !== 'ok' || !src.data.length) { return; }
+      const datos = src.data;
+      const claves = ['z1','z2','z3','z4','z5'];
+      const alto = Math.max(230, datos.length * 46 + 46);
+      const {svg, w} = lienzo(el, alto, 'Reparto del tiempo corriendo por zona de pulso, por mes');
+      const ejeY = svg.append('g').attr('class', 'axis');
+      const y = d3.scaleBand().domain(datos.map((d) => d.mes)).range([10, alto - 34]).padding(0.3);
+      ejeY.call(d3.axisLeft(y).tickFormat(fMes).tickSize(0));
+      const izq = anchoEje(ejeY);
+      ejeY.attr('transform', 'translate(' + izq + ',0)').select('.domain').remove();
+      const x = d3.scaleLinear().domain([0, 100]).range([izq, w - 8]);
+
+      const apilado = d3.stack().keys(claves)(datos.map((d) => {
+        const o = {mes: d.mes, minutos: d.minutos};
+        claves.forEach((k) => { o[k] = num(d[k]) || 0; });
+        return o;
+      }));
+
+      const op = {z1: 0.3, z3: 0.5, z4: 0.78, z5: 1};
+      const muted = css('--cds-chart-muted');
+
+      // Referencia: la meta es 50% en Z2.
+      svg.append('line')
+        .attr('x1', x(50)).attr('x2', x(50)).attr('y1', 4).attr('y2', alto - 30)
+        .style('stroke', css('--cds-chart-reference')).attr('stroke-dasharray', '3 3').attr('stroke-width', 1);
+      svg.append('text').attr('x', x(50)).attr('y', alto - 16).attr('text-anchor', 'middle')
+        .attr('class', 'axis').style('fill', css('--cds-text-secondary'))
+        .style('font-size', '11px').text('meta 50% en Z2');
+
+      apilado.forEach((capa) => {
+        const k = capa.key;
+        svg.append('g').selectAll('rect').data(capa).join('rect')
+          .attr('x', (d) => x(d[0]) + 1)
+          .attr('y', (d) => y(d.data.mes))
+          .attr('width', (d) => Math.max(0, x(d[1]) - x(d[0]) - 2))
+          .attr('height', y.bandwidth())
+          .attr('rx', 2)
+          .style('fill', k === 'z2' ? dash.colors[0] : muted)
+          .style('fill-opacity', k === 'z2' ? 1 : op[k])
+          .on('pointerenter pointermove', function (ev, d) {
+            const v = d.data[k];
+            t.mostrar({
+              titulo: fMes(d.data.mes) + ' · ' + k.toUpperCase(),
+              lineas: [v + '% del tiempo corriendo', Math.round(d.data.minutos * v / 100) + ' de ' + d.data.minutos + ' min']
+            }, ev.offsetX, ev.offsetY);
+          })
+          .on('pointerleave', t.ocultar);
+      });
+
+      // Etiqueta directa sobre la Z2 de cada mes.
+      svg.append('g').selectAll('text').data(apilado[1].map((d) => d)).join('text')
+        .attr('x', (d) => (x(d[0]) + x(d[1])) / 2)
+        .attr('y', (d) => y(d.data.mes) + y.bandwidth() / 2 + 4)
+        .attr('text-anchor', 'middle')
+        .style('font-size', '11px')
+        .style('font-variant-numeric', 'tabular-nums')
+        .style('fill', css('--color-fg'))
+        .style('pointer-events', 'none')
+        .text((d) => (d[1] - d[0]) >= 9 ? (d[1] - d[0]) + '%' : '');
+    }
+  });
+
+  /* ---------- lineas de 90 dias ---------- */
+
+  function linea(nombre, campo, ref, etiqueta, unidad) {
+    dash.draw(nombre, {
+      mount: (el) => { el.style.position = 'relative'; return tip(el); },
+      update: (el, t) => {
+        const src = dash.data('diario');
+        d3.select(el).selectAll('svg').remove();
+        if (src.status === 'loading') return;
+        el.classList.remove('dash-skeleton');
+        if (src.status !== 'ok' || !src.data.length) return;
+        const datos = src.data.map((r) => ({f: pFecha(r.fecha), v: num(r[campo])})).filter((r) => r.f && r.v !== null);
+        if (datos.length < 2) return;
+        const alto = 200;
+        const {svg, w} = lienzo(el, alto, etiqueta);
+        const vals = datos.map((d) => d.v).concat([ref]);
+        const y = d3.scaleLinear().domain(d3.extent(vals)).nice().range([alto - 28, 12]);
+        const ejeY = svg.append('g').attr('class', 'axis').call(d3.axisLeft(y).ticks(4).tickSize(0));
+        const izq = anchoEje(ejeY);
+        ejeY.attr('transform', 'translate(' + izq + ',0)').select('.domain').remove();
+        const x = d3.scaleTime().domain(d3.extent(datos, (d) => d.f)).range([izq + 2, w - 10]);
+        svg.append('g').attr('class', 'axis')
+          .attr('transform', 'translate(0,' + (alto - 24) + ')')
+          .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((w - izq) / 70))).tickFormat(fDia).tickSize(0))
+          .select('.domain').remove();
+        y.ticks(4).forEach((v) => {
+          svg.append('line').attr('x1', izq).attr('x2', w - 10).attr('y1', y(v)).attr('y2', y(v))
+            .style('stroke', css('--cds-chart-grid')).attr('stroke-width', 1);
+        });
+        svg.append('line').attr('x1', izq).attr('x2', w - 10).attr('y1', y(ref)).attr('y2', y(ref))
+          .style('stroke', css('--cds-chart-reference')).attr('stroke-dasharray', '4 3').attr('stroke-width', 1.5);
+        const ruta = svg.append('path')
+          .attr('d', d3.line().x((d) => x(d.f)).y((d) => y(d.v)).curve(d3.curveLinear)(datos))
+          .attr('fill', 'none').attr('stroke-width', 2).attr('stroke-linejoin', 'round')
+          .style('stroke', dash.colors[0]);
+        if (!sinMovimiento()) {
+          const L = ruta.node().getTotalLength();
+          ruta.attr('stroke-dasharray', L + ' ' + L).attr('stroke-dashoffset', L)
+            .transition().duration(700).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0);
+        }
+        const fin = datos[datos.length - 1];
+        svg.append('circle').attr('cx', x(fin.f)).attr('cy', y(fin.v)).attr('r', 5)
+          .style('fill', dash.colors[0]).attr('stroke', css('--color-panel')).attr('stroke-width', 2);
+        const cruz = svg.append('line').attr('y1', 12).attr('y2', alto - 24)
+          .style('stroke', css('--cds-chart-axis')).attr('stroke-width', 1).style('opacity', 0);
+        const bis = d3.bisector((d) => d.f).center;
+        svg.append('rect').attr('x', izq).attr('y', 8).attr('width', Math.max(1, w - 10 - izq)).attr('height', alto - 32)
+          .attr('fill', 'transparent')
+          .on('pointerenter pointermove', function (ev) {
+            const d = datos[bis(datos, x.invert(ev.offsetX))];
+            if (!d) return;
+            cruz.attr('x1', x(d.f)).attr('x2', x(d.f)).style('opacity', 1);
+            t.mostrar({titulo: fDia(d.f), lineas: [d.v + ' ' + unidad]}, x(d.f), y(d.v));
+          })
+          .on('pointerleave', function () { cruz.style('opacity', 0); t.ocultar(); });
+      }
+    });
+  }
+
+  linea('g-hrv', 'hrv', MEJOR.hrv, 'HRV diario de los últimos 90 días, en milisegundos', 'ms');
+  linea('g-fc', 'fc_reposo', MEJOR.fc_reposo, 'Frecuencia cardiaca en reposo de los últimos 90 días', 'lpm');
+
+  /* ---------- barras de recuperacion ---------- */
+
+  dash.draw('g-rec', {
+    mount: (el) => { el.style.position = 'relative'; return tip(el); },
+    update: (el, t) => {
+      const src = dash.data('diario');
+      d3.select(el).selectAll('svg').remove();
+      if (src.status === 'loading') return;
+      el.classList.remove('dash-skeleton');
+      if (src.status !== 'ok' || !src.data.length) return;
+      const datos = src.data.map((r) => ({f: pFecha(r.fecha), v: num(r.recuperacion)})).filter((r) => r.f && r.v !== null);
+      if (!datos.length) return;
+      const alto = 230;
+      const {svg, w} = lienzo(el, alto, 'Recuperación diaria de los últimos 90 días, por banda de color');
+      const y = d3.scaleLinear().domain([0, 100]).range([alto - 28, 12]);
+      const ejeY = svg.append('g').attr('class', 'axis').call(d3.axisLeft(y).tickValues([0, 34, 67, 100]).tickSize(0));
+      const izq = anchoEje(ejeY);
+      ejeY.attr('transform', 'translate(' + izq + ',0)').select('.domain').remove();
+      const x = d3.scaleBand().domain(datos.map((d) => +d.f)).range([izq + 2, w - 6]).padding(0.18);
+      [34, 67].forEach((v) => {
+        svg.append('line').attr('x1', izq).attr('x2', w - 6).attr('y1', y(v)).attr('y2', y(v))
+          .style('stroke', css('--cds-chart-reference')).attr('stroke-dasharray', '4 3').attr('stroke-width', 1);
+      });
+      const color = (v) => v >= 67 ? css('--color-ok') : (v >= 34 ? css('--color-warn') : css('--color-bad'));
+      svg.append('g').selectAll('rect').data(datos).join('rect')
+        .attr('x', (d) => x(+d.f))
+        .attr('y', (d) => y(d.v))
+        .attr('width', Math.max(1.5, x.bandwidth()))
+        .attr('height', (d) => Math.max(1, y(0) - y(d.v)))
+        .attr('rx', Math.min(2, x.bandwidth() / 2))
+        .style('fill', (d) => color(d.v))
+        .on('pointerenter pointermove', function (ev, d) {
+          t.mostrar({titulo: fDia(d.f), lineas: [d.v + '% de recuperación', d.v >= 67 ? 'Verde' : (d.v >= 34 ? 'Amarillo' : 'Rojo')]}, x(+d.f) + x.bandwidth() / 2, y(d.v));
+        })
+        .on('pointerleave', t.ocultar);
+      const paso = Math.max(1, Math.round(datos.length / Math.max(2, Math.floor((w - izq) / 68))));
+      svg.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + (alto - 24) + ')')
+        .selectAll('text').data(datos.filter((d, i) => i % paso === 0)).join('text')
+        .attr('x', (d) => x(+d.f) + x.bandwidth() / 2).attr('text-anchor', 'middle').attr('dy', '0.9em')
+        .style('font-size', '11px').text((d) => fDia(d.f));
+    }
+  });
+
+  /* ---------- carga por deporte ---------- */
+
+  dash.draw('g-carga', {
+    mount: (el) => { el.style.position = 'relative'; return tip(el); },
+    update: (el, t) => {
+      const src = dash.data('carga');
+      d3.select(el).selectAll('svg').remove();
+      if (src.status === 'loading') return;
+      el.classList.remove('dash-skeleton');
+      if (src.status !== 'ok' || !src.data.length) return;
+      const datos = src.data.map((r) => ({d: r.deporte, m: num(r.minutos) || 0, s: num(r.sesiones) || 0}))
+        .sort((a, b) => b.m - a.m);
+      const alto = Math.max(200, datos.length * 30 + 28);
+      const {svg, w} = lienzo(el, alto, 'Minutos por deporte en los últimos 30 días');
+      const y = d3.scaleBand().domain(datos.map((d) => d.d)).range([8, alto - 20]).padding(0.26);
+      const ejeY = svg.append('g').attr('class', 'axis').call(d3.axisLeft(y).tickSize(0));
+      const izq = anchoEje(ejeY);
+      ejeY.attr('transform', 'translate(' + izq + ',0)').select('.domain').remove();
+      const maxV = d3.max(datos, (d) => d.m) || 1;
+      const x = d3.scaleLinear().domain([0, maxV]).range([izq + 2, w - 52]);
+      svg.append('g').selectAll('rect').data(datos).join('rect')
+        .attr('x', izq + 2).attr('y', (d) => y(d.d))
+        .attr('width', (d) => Math.max(2, x(d.m) - izq - 2))
+        .attr('height', y.bandwidth()).attr('rx', 3)
+        .style('fill', dash.colors[0])
+        .style('fill-opacity', (d, i) => i === 0 ? 1 : 0.62)
+        .on('pointerenter pointermove', function (ev, d) {
+          t.mostrar({titulo: d.d, lineas: [d.m + ' minutos', d.s + (d.s === 1 ? ' sesión' : ' sesiones')]}, x(d.m), y(d.d) + y.bandwidth());
+        })
+        .on('pointerleave', t.ocultar);
+      svg.append('g').selectAll('text').data(datos).join('text')
+        .attr('x', (d) => x(d.m) + 6).attr('y', (d) => y(d.d) + y.bandwidth() / 2 + 4)
+        .style('font-size', '11px').style('font-variant-numeric', 'tabular-nums')
+        .style('fill', css('--cds-text-secondary'))
+        .text((d) => d.m + ' min');
+    }
+  });
+
+  /* ---------- metas ---------- */
+
+  dash.draw('t-metas', (el) => {
+    const src = dash.data('metas');
+    el.replaceChildren();
+    if (src.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (src.status !== 'ok' || !src.data.length) {
+      el.textContent = '—';
+      return;
+    }
+    src.data.forEach((r) => {
+      const act = num(r.actual), obj = num(r.objetivo);
+      const baja = r.direccion === 'bajar';
+      const row = document.createElement('div'); row.className = 'hud-meta-row';
+      const top = document.createElement('div'); top.className = 'hud-meta-top';
+      const nom = document.createElement('div'); nom.className = 'hud-meta-name';
+      nom.textContent = r.meta;
+      const val = document.createElement('div'); val.className = 'hud-meta-val';
+      const spanA = document.createElement('b');
+      spanA.setAttribute('data-source', 'metas');
+      spanA.setAttribute('data-field', 'actual');
+      spanA.setAttribute('data-where', 'meta=' + encodeURIComponent(r.meta).replace(/&/g, '%26').replace(/=/g, '%3D'));
+      spanA.textContent = act === null ? '—' : String(act);
+      val.appendChild(spanA);
+      val.appendChild(document.createTextNode(' → ' + (obj === null ? '—' : obj) + ' ' + r.unidad));
+      top.appendChild(nom); top.appendChild(val);
+      const bar = document.createElement('div'); bar.className = 'hud-bar';
+      const fill = document.createElement('div'); fill.className = 'hud-bar-fill';
+      let pct = 0;
+      if (act !== null && obj !== null) {
+        pct = baja
+          ? (act <= obj ? 100 : Math.max(0, Math.min(100, 100 * obj / Math.max(act, 0.0001))))
+          : (obj === 0 ? 100 : Math.max(0, Math.min(100, 100 * act / obj)));
+      }
+      fill.style.width = pct.toFixed(1) + '%';
+      bar.appendChild(fill);
+      const pie = document.createElement('div'); pie.className = 'hud-sub';
+      pie.textContent = 'fecha límite ' + r.fecha_limite + ' · ' + (baja ? 'hay que bajar' : 'hay que subir');
+      row.appendChild(top); row.appendChild(bar); row.appendChild(pie);
+      el.appendChild(row);
+    });
+  });
+
+  /* ---------- tablas ---------- */
+
+  function celda(tr, texto, clase) {
+    const td = document.createElement('td');
+    if (clase) td.className = clase;
+    td.textContent = texto === null || texto === undefined || texto === '' ? '—' : String(texto);
+    tr.appendChild(td);
+    return td;
+  }
+
+  dash.draw('t-corridas', (el) => {
+    const src = dash.data('corridas');
+    el.replaceChildren();
+    if (src.status !== 'ok') return;
+    el.classList.remove('dash-skeleton');
+    src.data.slice().reverse().forEach((r) => {
+      const tr = document.createElement('tr');
+      const f = pFecha(r.fecha);
+      celda(tr, f ? fDia(f) : r.fecha);
+      celda(tr, num(r.km) === null ? '' : n1(num(r.km)), 'num');
+      celda(tr, num(r.minutos) === null ? '' : Math.round(num(r.minutos)), 'num');
+      const rit = num(r.ritmo_min_km);
+      celda(tr, rit === null ? '' : Math.floor(rit) + ':' + String(Math.round((rit % 1) * 60)).padStart(2, '0'), 'num');
+      celda(tr, r.fc_prom, 'num');
+      celda(tr, r.fc_max, 'num');
+      celda(tr, num(r.esfuerzo) === null ? '' : n1(num(r.esfuerzo)), 'num');
+      celda(tr, num(r.pct_z2) === null ? '' : num(r.pct_z2) + '%', 'num');
+      el.appendChild(tr);
+    });
+  });
+
+  dash.draw('t-plan', (el) => {
+    const src = dash.data('plan');
+    el.replaceChildren();
+    if (src.status !== 'ok') return;
+    el.classList.remove('dash-skeleton');
+    const hoy = new Date();
+    const iso = [hoy.getFullYear(), String(hoy.getMonth() + 1).padStart(2, '0'), String(hoy.getDate()).padStart(2, '0')].join('-');
+    src.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      if (r.fecha === iso) tr.className = 'hud-row-hoy';
+      const f = pFecha(r.fecha);
+      celda(tr, f ? fDia(f) : r.fecha);
+      celda(tr, r.sesion, 'wrap');
+      celda(tr, r.km, 'num');
+      celda(tr, r.objetivo, 'wrap');
+      el.appendChild(tr);
+    });
+  });
+
+  dash.draw('t-sup', (el) => {
+    const src = dash.data('suplementos');
+    el.replaceChildren();
+    if (src.status !== 'ok') return;
+    el.classList.remove('dash-skeleton');
+    src.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      celda(tr, r.suplemento);
+      celda(tr, r.dosis);
+      celda(tr, r.cuando, 'wrap');
+      const tdc = document.createElement('td');
+      const pill = document.createElement('span');
+      pill.className = 'hud-pill';
+      const c = String(r.certificacion || '');
+      pill.setAttribute('data-tono', /VERIFICAR/i.test(c) ? 'warn' : (/NSF|Informed/i.test(c) ? 'ok' : ''));
+      pill.textContent = /VERIFICAR/i.test(c) ? 'por verificar' : c;
+      tdc.appendChild(pill);
+      tr.appendChild(tdc);
+      const tde = document.createElement('td');
+      const pe = document.createElement('span');
+      pe.className = 'hud-pill';
+      const e = String(r.estado || '');
+      pe.setAttribute('data-tono', e === 'bloqueado' ? 'bad' : (e.indexOf('activo') === 0 ? 'ok' : ''));
+      pe.textContent = e;
+      tde.appendChild(pe);
+      tr.appendChild(tde);
+      el.appendChild(tr);
+    });
+  });
+
+  /* ---------- colores de las leyendas ---------- */
+
+  dash.onData(() => {
+    const op = {z1: 0.3, z2: 1, z3: 0.5, z4: 0.78, z5: 1};
+    document.querySelectorAll('#zonas .hud-key').forEach((i) => {
+      const k = i.getAttribute('data-key');
+      i.style.background = k === 'z2' ? dash.colors[0] : css('--cds-chart-muted');
+      i.style.opacity = k === 'z2' ? '1' : String(op[k]);
+    });
+    document.querySelectorAll('#tendencias .hud-key').forEach((i) => {
+      const k = i.getAttribute('data-key');
+      i.style.background = css(k === 'ok' ? '--color-ok' : (k === 'warn' ? '--color-warn' : '--color-bad'));
+    });
+  });
+})();
+</script>

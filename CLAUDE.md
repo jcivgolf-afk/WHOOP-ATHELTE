@@ -316,6 +316,7 @@ Meta de fondo: convertirse en un "súper atleta", siempre con el golf como prior
 | **Análisis de sangre** (lista para el médico y resultados) | `data/analisis_sangre.md` |
 | Reporte de control del cuerpo | `python3 scripts/reporte_cuerpo.py` |
 | Hoja compartida en claude.ai | https://claude.ai/artifact/AXaYE6g5cHLhLAGPqpBp3a |
+| **Centro de Mando** (tablero interactivo) | https://claude.ai/artifact/838FvtGvKxk9Gofvt3XwoV |
 
 El JSON de WHOOP tiene estas claves: `profile`, `body`, `recovery` (recuperación, HRV, FC en reposo, SpO2,
 temperatura), `cycles` (esfuerzo del día), `sleep` (etapas, rendimiento, consistencia) y `workouts` (deporte,
@@ -356,6 +357,26 @@ esfuerzo, pulso, distancia, minutos por zona).
   recuperación, sueño y notas.
 - Comenta en 2–3 líneas: ¿estuvo en la zona correcta? ¿qué ajustar?
 
+### Tablero: el Centro de Mando (en cada sesión)
+José quiere **ver el proceso**, no solo leerlo. Su tablero vive en
+https://claude.ai/artifact/838FvtGvKxk9Gofvt3XwoV y tiene estilo futurista: consola HUD, tipografía
+monoespaciada en mayúsculas para las etiquetas, acento cian, esquinas marcadas en cada módulo.
+
+**Regla: cada vez que trabajen con datos nuevos, actualiza el tablero en la misma sesión.** No crees uno
+nuevo cada vez: actualiza ese mismo enlace para que el historial no se rompa.
+
+Qué hacer cuando llegue un export nuevo de WHOOP:
+1. Corre `python3 scripts/reporte_cuerpo.py` y `python3 scripts/analizar_whoop.py data/whoop/whoop_data.json`.
+2. Regenera los CSV del tablero (diario, meses, zonas, corridas, carga, metas, plan, suplementos) con los
+   datos nuevos y súbelos al mismo artifact, reemplazando los archivos de cada dataset.
+3. Si cambió una cifra que José ya había visto (recuperación, HRV, días en rojo, % en Z2), dile el número
+   viejo y el nuevo. El tablero no muestra lo que un número era antes.
+4. Mantén el diseño: no lo rediseñes cada semana. Se agrega una sección cuando hay algo nuevo que ver
+   (resultado del medio maratón, FTP, análisis de sangre, estadísticas de golf).
+
+Secciones que ya tiene: estado de hoy con tendencia de 30 días, cuenta regresiva, zonas al correr por mes,
+HRV y FC en reposo a 90 días, recuperación diaria, minutos por deporte, metas, carreras, plan y suplementos.
+
 ### Revisión semanal (domingos)
 - Km y minutos de la semana por zona, días en rojo, HRV y FC en reposo promedio, sesiones hechas vs planeadas,
   cómo jugó golf.
@@ -380,6 +401,7 @@ esfuerzo, pulso, distancia, minutos por zona).
 - Dar dosis de medicamentos de receta: eso va con su médico.
 - Respuestas largas cuando está en el gimnasio o corriendo.
 - Repetir un plan viejo: revisa siempre `data/plan.csv` y el registro antes de responder.
+- Crear un tablero nuevo cada sesión en lugar de actualizar el Centro de Mando que ya existe.
 
 ---
 
