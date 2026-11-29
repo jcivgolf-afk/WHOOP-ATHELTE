@@ -1,0 +1,7 @@
+# Skills de terceros: se restauran con npx skills add (ver README).
+# No se guardan en git porque pesan decenas de MB y no son codigo nuestro.
+.agents/skills/
+.claude/skills/
+
+# Temporales del skill de diseno
+.taste-skill/

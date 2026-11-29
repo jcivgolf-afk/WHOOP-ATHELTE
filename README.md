@@ -58,3 +58,18 @@ python3 scripts/generar_tablero.py
 
 Eso escribe los CSV en `dashboard/`, que es lo que se sube al tablero. `dashboard/index.html` es
 una copia de la página del tablero, para tener historial en git.
+
+## Skills instalados
+
+Se fijan en `skills-lock.json` y no se guardan en git (pesan mucho). Para restaurarlos:
+
+```bash
+npx skills add https://github.com/vercel-labs/skills --skill find-skills
+```
+
+```bash
+npx skills add https://github.com/leonxlnx/taste-skill --skill design-taste-frontend
+```
+
+El segundo necesita Node 22+ y un Chrome. En sesiones en la nube hay Chromium en
+`/opt/pw-browsers/chromium`: se le pasa con `CHROME_PATH=/opt/pw-browsers/chromium`.
