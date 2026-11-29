@@ -27,3 +27,21 @@ python3 scripts/analizar_whoop.py data/whoop/whoop_data.json --dias 14
 
 Para actualizarlo: corre `~/Desktop/WHOOP.command` en tu Mac y sube el
 `whoop_data.json` nuevo a la conversación.
+
+## Control del cuerpo y suplementación
+
+| Qué | Archivo |
+| --- | --- |
+| Protocolo de suplementos (qué, cuánto, cuándo, certificación) | `data/suplementos.csv` |
+| Lo que tomaste cada día | `registro/suplementos.csv` |
+| Peso, HRV, FC, sueño, energía, dolor | `registro/cuerpo.csv` |
+| Molestias y dolores | `registro/molestias.csv` |
+| Análisis de sangre para el médico | `data/analisis_sangre.md` |
+
+Reporte de control del cuerpo:
+
+```
+python3 scripts/reporte_cuerpo.py
+```
+
+**No tienes que llenar nada a mano.** Dime qué tomaste, cuánto pesas o qué te duele y yo lo anoto.
