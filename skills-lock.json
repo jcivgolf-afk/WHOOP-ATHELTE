@@ -14,6 +14,13 @@
       "sourceType": "github",
       "skillPath": "skills/find-skills/SKILL.md",
       "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f"
+    },
+    "golf-data": {
+      "source": "machina-sports/sports-skills",
+      "commit": "d8159ce71efd056fb4646adf3b50fc1509363d15",
+      "sourceType": "github",
+      "skillPath": "skills/golf-data/SKILL.md",
+      "computedHash": "74a60e6d6c0d4507d1fef09cb259a70897239a48f68f4de08a1e78aef99c3bbb"
     }
   }
 }

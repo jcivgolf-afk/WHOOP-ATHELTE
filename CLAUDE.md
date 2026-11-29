@@ -58,7 +58,15 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
   - La **temporada fuerte empieza en enero 2027**: tiene que llegar al cien.
   - Regresa a los **Monday Qualifiers** con calendario completo (PGA Tour, Korn Ferry Tour, PGA Tour Americas).
   - Fase prioritaria: la **"Mexico Window"**, con los qualifiers de VidantaWorld y del World Wide Technology Championship.
-  - Calendario detallado 2027: **[COMPLETAR]**
+  - **Calendario 2027 completo: `data/calendario_2027.csv`** (70 torneos: 37 del PGA Tour y 33 del DP World Tour,
+    con fechas e ID de ESPN). Se trae con `sports-skills golf get_schedule --tour=pga|eur --year=2027`.
+  - **Arranque de temporada:** el primer torneo del PGA Tour es **The American Express, 21–24 de enero**.
+    El DP World Tour abre antes, con la Team Cup del 15 al 17 de enero.
+  - **Ojo con la Mexico Window:** el calendario publicado del PGA Tour 2027 llega hasta el TOUR Championship
+    de agosto y la Ryder Cup de septiembre. **La parte de otoño todavía no sale**, así que los qualifiers de
+    VidantaWorld y del World Wide Technology Championship no tienen fecha oficial 2027 todavía.
+    De referencia, en 2026 fueron: VidantaWorld Mexico Open del 29 oct al 1 nov, y
+    World Wide Technology Championship del 5 al 8 de noviembre. Hay que revisar de nuevo a mitad de 2027.
 
 ### Datos de juego **[COMPLETAR]**
 - Promedio de score / stroke average: 
@@ -315,6 +323,8 @@ Meta de fondo: convertirse en un "súper atleta", siempre con el golf como prior
 | **Registro de molestias y dolores** | `registro/molestias.csv` |
 | **Análisis de sangre** (lista para el médico y resultados) | `data/analisis_sangre.md` |
 | Reporte de control del cuerpo | `python3 scripts/reporte_cuerpo.py` |
+| **Calendario de torneos 2027** | `data/calendario_2027.csv` |
+| **Datos de golf** (leaderboards, calendarios, perfiles) | `sports-skills golf ...` — ver sección 18 |
 | Hoja compartida en claude.ai | https://claude.ai/artifact/AXaYE6g5cHLhLAGPqpBp3a |
 | **Centro de Mando** (tablero interactivo) | https://claude.ai/artifact/838FvtGvKxk9Gofvt3XwoV |
 
@@ -409,7 +419,8 @@ HRV y FC en reposo a 90 días, recuperación diaria, minutos por deporte, metas,
 
 - [ ] Estadísticas de golf (score promedio, velocidad de bastón y de bola, carry, strokes gained)
 - [ ] Coach de swing, fisio, preparador físico
-- [ ] Calendario de torneos 2027 con fechas y sedes
+- [x] Calendario de torneos 2027 (hecho: `data/calendario_2027.csv`). Falta: **sedes** (ESPN no las da en el
+  calendario) y las **fechas de otoño 2027**, que el PGA Tour todavía no publica
 - [ ] Estado del hombro izquierdo y restricciones
 - [ ] Resultados de análisis de sangre (lista en `data/analisis_sangre.md`)
 - [ ] Confirmar certificación antidopaje (NSF for Sport / Informed Sport) de creatina, magnesio, LMNT y Maurten
@@ -480,3 +491,35 @@ La creatina **no se suspende** en semana de torneo ni en descarga: su efecto es 
 3. Revisa adherencia de suplementos: ¿se tomó la creatina y el magnesio casi todos los días?
 4. Revisa molestias: ¿alguna lleva más de 3 semanas abierta? Eso va a fisio, no se "aguanta".
 5. Actualiza la tabla de tendencias de la sección 5 con el mes que cerró.
+
+---
+
+## 18. Datos de golf (skill `golf-data`)
+
+Trae datos del **PGA Tour, LPGA y DP World Tour** desde los endpoints públicos de ESPN. Sin API key.
+
+```bash
+sports-skills golf get_schedule --tour=pga --year=2027    # calendario de la temporada
+sports-skills golf get_leaderboard --tour=eur             # leaderboard del torneo en curso
+sports-skills golf get_player_overview --player_id=<id> --tour=pga
+sports-skills golf get_scorecard --player_id=<id> --tour=pga
+sports-skills golf get_news --tour=pga
+```
+
+- `--tour` es obligatorio: `pga`, `lpga` o `eur` (DP World Tour).
+- Los `player_id` **no se adivinan**: salen de un leaderboard o de una URL de ESPN.
+- No existe búsqueda de jugadores, ni rankings, ni cuotas de apuestas.
+- El calendario trae nombre, fechas e ID, **pero no la sede**.
+
+### Qué sirve y qué no para José
+- **Sirve:** calendarios de temporada, resultados y leaderboards de los torneos grandes, perfiles y
+  estadísticas de jugadores que están en el circuito principal, noticias.
+- **No sirve:** **José no aparece.** Con OWGR 993 y su calendario (Q School, Sunshine Tour, PGA Tour
+  Americas, Monday Qualifiers), ESPN no lo tiene en su base. Sus estadísticas de golf —score promedio,
+  velocidad de bastón, carry, strokes gained— **las tiene que dar él**, o salen de su coach de swing,
+  de un launch monitor o de la federación. Siguen en la lista de pendientes de la sección 16.
+- Para seguir a los rivales de una semana de qualifier, el leaderboard del torneo principal sí ayuda.
+
+### Red
+Necesita estos hosts, ya abiertos en el entorno `WHOOP-ATHLETE`:
+`site.api.espn.com`, `site.web.api.espn.com`, `sports.core.api.espn.com`, `www.espn.com`.

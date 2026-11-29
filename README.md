@@ -73,3 +73,21 @@ npx skills add https://github.com/leonxlnx/taste-skill --skill design-taste-fron
 
 El segundo necesita Node 22+ y un Chrome. En las sesiones en la nube los dos ya estan
 instalados (`node` v22 y `/usr/bin/google-chrome`), asi que no hay que configurar nada.
+
+## Datos de golf
+
+```bash
+npx skills add https://github.com/machina-sports/sports-skills --skill golf-data
+```
+
+```bash
+pip install sports-skills
+```
+
+Después, por ejemplo:
+
+```bash
+sports-skills golf get_schedule --tour=pga --year=2027
+```
+
+Calendario 2027 ya descargado: `data/calendario_2027.csv`. Ver sección 18 de `CLAUDE.md`.
