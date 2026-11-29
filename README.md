@@ -71,5 +71,5 @@ npx skills add https://github.com/vercel-labs/skills --skill find-skills
 npx skills add https://github.com/leonxlnx/taste-skill --skill design-taste-frontend
 ```
 
-El segundo necesita Node 22+ y un Chrome. En sesiones en la nube hay Chromium en
-`/opt/pw-browsers/chromium`: se le pasa con `CHROME_PATH=/opt/pw-browsers/chromium`.
+El segundo necesita Node 22+ y un Chrome. En las sesiones en la nube los dos ya estan
+instalados (`node` v22 y `/usr/bin/google-chrome`), asi que no hay que configurar nada.
