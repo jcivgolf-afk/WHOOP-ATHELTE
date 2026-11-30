@@ -43,7 +43,10 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
 
 ### Estatus
 - Golfista profesional con ranking mundial **OWGR**: lugar 993 (agosto 2026).
-- **No tiene status en ninguna gira profesional.** Sacar status **es la meta**, no un punto de partida.
+- **Juega actualmente la Gira Mexicana de Golf.** Es su circuito de hoy. **Su calendario no es público y se
+  publica tarde**, así que las fechas hay que pedírselas a él, no buscarlas: cuando te diga un torneo, lo
+  anotas en `data/calendario_2027_jose.csv` y reacomodas el plan alrededor.
+- **No tiene status en ninguna gira grande.** Sacar status **es la meta**, no un punto de partida.
   Juega por la puerta de atrás: Q School y Monday Qualifiers.
 - Casi dos décadas de golf competitivo en México.
 - **Meta de carrera: ser el #1 del mundo en los próximos 16 años.** Meta a corto plazo: **tarjeta de
@@ -56,6 +59,9 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
   - 8–11 sep: First Stage del Q School del DP World Tour, The Northumberland Golf Club (Inglaterra).
   - 22–25 oct: torneo en Johannesburgo, Sudáfrica. **Falló el corte por 1 golpe** (con jet lag de 8 h y altitud de ~1,750 m).
   - 3–7 nov: torneo. 12 nov: otro torneo.
+  - **7–11 dic: torneo de la Gira Mexicana en el Club Campestre de León, Guanajuato (~1,800 m).**
+    Choca con la semana previa al Medio Maratón CDMX del 13 dic: el torneo manda y la carrera se corre
+    con las piernas que queden. El ensayo general se adelantó al 2 de diciembre y se acortó a 12 km.
   - Hasta enero 2027 **no puede jugar torneos sancionados por el PGA**.
 - **2027 — el plan real:**
   - **Enero y febrero: campaña de Monday Qualifiers** del PGA Tour y del Korn Ferry Tour. Quiere jugar
@@ -195,8 +201,12 @@ Meta de fondo: convertirse en un "súper atleta", siempre con el golf como prior
 ## 7. Medio Maratón CDMX — 13 de diciembre de 2026
 
 - Su **primer medio maratón**. A 2,240 m de altitud.
-- Meta original: sub 1:45. **Meta actual: sub 2:00 (~5:40/km).**
-- **La meta se decide con el ensayo del 5 de diciembre** (16 km, los últimos 3 a 5:40):
+- Meta original: sub 1:45. Luego sub 2:00 (~5:40/km).
+- **Ojo: corre 2 días después de cerrar un torneo de 5 días en León.** Llega con 30–40 km de caminata
+  en las piernas y un viaje de por medio. **La meta se decide el 12 de diciembre, no antes**, y el rango
+  honesto es 2:00–2:15. Lo único bueno del choque: los 5 días en León a 1,800 m son aclimatación real
+  para los 2,240 m de CDMX.
+- **El ensayo se movió al 2 de diciembre** (12 km, los últimos 3 a 5:40), por el torneo de León:
   - Si los km 14–16 a 5:40 se sienten controlados y el pulso no pasa de 175 → salir a buscar sub 2
     (km 1–5 a 5:50, km 6–15 a 5:40, km 16–21 lo que quede).
   - Si no → salir a 6:00/km y apuntar a 2:05–2:10. Es un gran resultado en altitud y primer medio.
