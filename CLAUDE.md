@@ -374,6 +374,7 @@ protocolo de semana de torneo de abajo.
 | Qué | Dónde |
 | --- | --- |
 | **Bajar WHOOP desde la nube (API oficial)** | `python3 scripts/whoop_sync.py` (últimos 30 días) · `--full` para toda la historia |
+| **REGLA: después de cada `whoop_sync.py`, haz commit de `data/whoop_auth.json`** | El refresh token rota en cada uso. Si no se sube el nuevo, la siguiente sesión no puede entrar. |
 | Credenciales de la API de WHOOP | `data/whoop_auth.json` (client_id, client_secret, refresh_token que **rota en cada uso**) |
 | Descargar datos de WHOOP desde su Mac | Doble clic en `~/Desktop/WHOOP.command`. Guarda `~/Downloads/whoop_data.json` |
 | Analizar WHOOP | `python3 scripts/analizar_whoop.py ~/Downloads/whoop_data.json` |
