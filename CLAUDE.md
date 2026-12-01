@@ -450,7 +450,9 @@ Qué hacer cuando llegue un export nuevo de WHOOP:
 4. Mantén el diseño: no lo rediseñes cada semana. Se agrega una sección cuando hay algo nuevo que ver
    (resultado del medio maratón, FTP, análisis de sangre, estadísticas de golf).
 
-Secciones que ya tiene: estado de hoy con tendencia de 30 días, cuenta regresiva, **curva de rendimiento**,
+Secciones que ya tiene: estado de hoy con tendencia de 30 días, cuenta regresiva, **WHOOP día por día**
+(tira de 120 días en la que toca un día y se abre completo: etapas de sueño, esfuerzo, pasos, entrenamientos),
+**curva de rendimiento**,
 **la ruta a la tarjeta**, zonas al correr por mes, HRV y FC en reposo a 90 días, recuperación diaria,
 minutos por deporte, metas, carreras, plan, **calendario 2027** y suplementos.
 

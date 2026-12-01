@@ -142,6 +142,35 @@
 .hud-foot summary{cursor:pointer;font-family:var(--hud-mono);text-transform:uppercase;letter-spacing:.07em}
 .hud-foot ul{margin:.6em 0 0;padding-left:1.2em}
 .hud-foot li{margin-bottom:.35em}
+
+/* --- WHOOP dia por dia --- */
+.wd-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--cds-gap-md)}
+.wd-fecha{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-heading);line-height:1.15;margin-top:.15em}
+.wd-nav{display:flex;gap:.35em;flex:none}
+.wd-btn{
+  font-family:var(--hud-mono);font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.07em;
+  color:var(--color-fg);background:var(--hud-soft);border:1px solid var(--hud-line);border-radius:var(--cds-radius);
+  padding:.35em .7em;cursor:pointer;line-height:1.2;
+}
+.wd-btn:hover{background:var(--hud-accent);color:var(--color-bg);border-color:var(--hud-accent)}
+.wd-btn:disabled{opacity:.35;cursor:default;background:transparent}
+.wd-badge{
+  display:inline-block;font-family:var(--hud-mono);font-size:var(--cds-font-size-caption);
+  text-transform:uppercase;letter-spacing:.08em;padding:.2em .6em;border-radius:var(--cds-radius);
+  border:1px solid var(--hud-line);color:var(--color-fg-muted);
+}
+.wd-badge[data-estado="verde"]{color:var(--color-ok);border-color:var(--color-ok)}
+.wd-badge[data-estado="amarillo"]{color:var(--color-warn);border-color:var(--color-warn)}
+.wd-badge[data-estado="rojo"]{color:var(--color-bad);border-color:var(--color-bad)}
+.wd-tiles{display:grid;gap:var(--cds-gap-md);grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:var(--cds-gap-lg)}
+.wd-tile{border-left:2px solid var(--hud-line);padding-left:var(--cds-pad-md);min-width:0}
+.wd-pares{display:grid;gap:.45em var(--cds-gap-lg);grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:var(--cds-gap-md)}
+.wd-par{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);border-bottom:1px dotted var(--hud-line);padding-bottom:.3em;min-width:0}
+.wd-par span{font-family:var(--hud-mono);font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.06em;color:var(--color-fg-muted)}
+.wd-par b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wd-barra{min-height:58px;position:relative;margin-top:var(--cds-gap-md)}
+.wd-dep{margin:var(--cds-gap-md) 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
+.wd-tira rect{cursor:pointer}
 </style>
 
 <div class="hud">
@@ -194,6 +223,87 @@
       <div class="hud-count-cell"><div class="hud-count-num" data-draw="c-ftp">—</div><div class="hud-count-lab">días a la prueba de FTP</div></div>
       <div class="hud-count-cell"><div class="hud-count-num" data-draw="c-cierre">—</div><div class="hud-count-lab">días al cierre de inscripción del Q School</div></div>
       <div class="hud-count-cell"><div class="hud-count-num" data-draw="c-qschool">—</div><div class="hud-count-lab">días al Q School</div></div>
+    </div>
+  </section>
+
+  <section class="hud-sec" id="whoop-dia">
+    <h2 class="hud-h2">WHOOP día por día</h2>
+    <p class="hud-note">Toca cualquier barra para abrir ese día completo: recuperación, sueño por etapas, esfuerzo y qué entrenaste. Los espacios en blanco son días sin registro de la pulsera.</p>
+
+    <article class="hud-mod">
+      <div class="hud-label">Recuperación de los últimos 120 días · toca un día</div>
+      <div class="hud-chart hud-chart-sm wd-tira" data-draw="wd-tira" data-source="whoop_diario"></div>
+    </article>
+
+    <article class="hud-mod">
+      <div class="wd-cab">
+        <div style="min-width:0">
+          <div class="hud-label">Día seleccionado</div>
+          <div class="wd-fecha" data-draw="wd-fecha" data-source="dia" data-field="fecha" data-row="0">—</div>
+          <div style="margin-top:.5em"><span class="wd-badge" data-draw="wd-estado" data-source="dia" data-field="estado" data-row="0">—</span></div>
+        </div>
+        <div class="wd-nav">
+          <button type="button" class="wd-btn" data-wd="prev" aria-label="Día anterior">◀ Anterior</button>
+          <button type="button" class="wd-btn" data-wd="ultimo">Último</button>
+          <button type="button" class="wd-btn" data-wd="next" aria-label="Día siguiente">Siguiente ▶</button>
+        </div>
+      </div>
+
+      <div class="wd-tiles">
+        <div class="wd-tile">
+          <div class="hud-label">Recuperación</div>
+          <div class="hud-big"><span data-draw="wd-rec" data-source="dia" data-field="recuperacion" data-row="0">—</span><span class="hud-unit">%</span></div>
+        </div>
+        <div class="wd-tile">
+          <div class="hud-label">HRV</div>
+          <div class="hud-big"><span data-draw="wd-hrv" data-source="dia" data-field="hrv" data-row="0">—</span><span class="hud-unit">ms</span></div>
+        </div>
+        <div class="wd-tile">
+          <div class="hud-label">FC en reposo</div>
+          <div class="hud-big"><span data-draw="wd-fcr" data-source="dia" data-field="fc_reposo" data-row="0">—</span><span class="hud-unit">lpm</span></div>
+        </div>
+        <div class="wd-tile">
+          <div class="hud-label">Esfuerzo del día</div>
+          <div class="hud-big"><span data-draw="wd-esf" data-source="dia" data-field="esfuerzo" data-row="0">—</span><span class="hud-unit">de 21</span></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="hud-grid hud-grid-2">
+      <article class="hud-mod">
+        <div class="hud-label">Sueño de esa noche</div>
+        <div class="hud-big"><span data-draw="wd-sue" data-source="dia" data-field="sueno_h" data-row="0">—</span><span class="hud-unit">h dormidas</span></div>
+        <div class="wd-barra" data-draw="wd-etapas" data-source="dia"></div>
+        <div class="hud-legend" aria-hidden="true">
+          <span><i class="hud-key" data-wdkey="profundo"></i>Profundo</span>
+          <span><i class="hud-key" data-wdkey="rem"></i>REM</span>
+          <span><i class="hud-key" data-wdkey="ligero"></i>Ligero</span>
+          <span><i class="hud-key" data-wdkey="despierto"></i>Despierto</span>
+        </div>
+        <div class="wd-pares">
+          <div class="wd-par"><span>Rendimiento</span><b data-draw="wd-rsue" data-source="dia" data-field="rend_sueno" data-row="0">—</b></div>
+          <div class="wd-par"><span>Consistencia</span><b data-draw="wd-cons" data-source="dia" data-field="consistencia" data-row="0">—</b></div>
+          <div class="wd-par"><span>Eficiencia</span><b data-draw="wd-efi" data-source="dia" data-field="eficiencia" data-row="0">—</b></div>
+          <div class="wd-par"><span>En cama</span><b data-draw="wd-cama" data-source="dia" data-field="cama_h" data-row="0">—</b></div>
+          <div class="wd-par"><span>Respiración</span><b data-draw="wd-resp" data-source="dia" data-field="resp_rate" data-row="0">—</b></div>
+        </div>
+        <p class="hud-note" style="margin-top:var(--cds-gap-md)">Tu meta son 7.5 h o más. Tu mejor época fue con 7.6–7.7 h y horario regular.</p>
+      </article>
+
+      <article class="hud-mod">
+        <div class="hud-label">El resto del día</div>
+        <div class="hud-big"><span data-draw="wd-pasos" data-source="dia" data-field="pasos" data-row="0">—</span><span class="hud-unit">pasos</span></div>
+        <div class="wd-pares">
+          <div class="wd-par"><span>Calorías</span><b data-draw="wd-cal" data-source="dia" data-field="calorias" data-row="0">—</b></div>
+          <div class="wd-par"><span>FC promedio</span><b data-draw="wd-fcp" data-source="dia" data-field="fc_prom" data-row="0">—</b></div>
+          <div class="wd-par"><span>FC máxima</span><b data-draw="wd-fcm" data-source="dia" data-field="fc_max" data-row="0">—</b></div>
+          <div class="wd-par"><span>SpO2</span><b data-draw="wd-spo" data-source="dia" data-field="spo2" data-row="0">—</b></div>
+          <div class="wd-par"><span>Temp. de piel</span><b data-draw="wd-temp" data-source="dia" data-field="temp_piel" data-row="0">—</b></div>
+          <div class="wd-par"><span>Minutos de deporte</span><b data-draw="wd-min" data-source="dia" data-field="min_deporte" data-row="0">—</b></div>
+        </div>
+        <p class="wd-dep">Entrenamientos: <b data-draw="wd-dep" data-source="dia" data-field="deportes" data-row="0">—</b></p>
+        <p class="hud-note" style="margin-top:var(--cds-gap-md)">El esfuerzo de WHOOP es una escala 0–21 logarítmica. Sirve para comparar tus días entre sí, no contra los de otro atleta.</p>
+      </article>
     </div>
   </section>
 
@@ -1269,5 +1379,191 @@
       else { i.style.background = css(k === 'ok' ? '--color-ok' : '--color-bad'); i.style.opacity = '0.85'; }
     });
   });
+  /* ---------- WHOOP dia por dia ---------- */
+
+  const MESL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const DIAL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+  dash.calc('dia', {
+    title: 'Día seleccionado',
+    description: 'La fila del día que está abierto en la tira de WHOOP día por día.',
+    inputs: ['whoop_diario'],
+    fn: (whoop_diario) => {
+      const dias = (whoop_diario || []).filter((r) => r && r.fecha);
+      if (!dias.length) return [];
+      const elegido = dash.params().dia;
+      const conDato = dias.filter((r) => r.recuperacion !== '' && r.recuperacion !== null);
+      return [dias.find((r) => r.fecha === elegido)
+        || conDato[conDato.length - 1]
+        || dias[dias.length - 1]];
+    },
+  });
+
+  const wdDias = () => {
+    const s = dash.data('whoop_diario');
+    return s.status === 'ok' ? (s.data || []).filter((r) => r && r.fecha) : [];
+  };
+  const wdSel = () => {
+    const s = dash.data('dia');
+    return (s.status === 'ok' && s.data && s.data[0]) ? s.data[0] : null;
+  };
+  const wdColor = (est) => css(est === 'verde' ? '--color-ok' : est === 'amarillo' ? '--color-warn' : est === 'rojo' ? '--color-bad' : '--cds-chart-muted');
+
+  function wdCampo(nombre, campo, fmt) {
+    dash.draw(nombre, (el) => {
+      const src = dash.data('dia');
+      if (!listo(el, src)) return;
+      const r = src.data[0];
+      const v = r ? r[campo] : null;
+      el.textContent = (v === '' || v === null || v === undefined) ? '—' : (fmt ? fmt(v) : String(v));
+    });
+  }
+
+  const ent = (v) => d3.format(',')(Math.round(+v));
+  wdCampo('wd-rec', 'recuperacion');
+  wdCampo('wd-hrv', 'hrv');
+  wdCampo('wd-fcr', 'fc_reposo');
+  wdCampo('wd-esf', 'esfuerzo');
+  wdCampo('wd-sue', 'sueno_h', (v) => n1(+v));
+  wdCampo('wd-pasos', 'pasos', ent);
+  wdCampo('wd-rsue', 'rend_sueno', (v) => v + '%');
+  wdCampo('wd-cons', 'consistencia', (v) => v + '%');
+  wdCampo('wd-efi', 'eficiencia', (v) => v + '%');
+  wdCampo('wd-cama', 'cama_h', (v) => n1(+v) + ' h');
+  wdCampo('wd-resp', 'resp_rate', (v) => n1(+v) + ' rpm');
+  wdCampo('wd-cal', 'calorias', ent);
+  wdCampo('wd-fcp', 'fc_prom', (v) => v + ' lpm');
+  wdCampo('wd-fcm', 'fc_max', (v) => v + ' lpm');
+  wdCampo('wd-spo', 'spo2', (v) => n1(+v) + '%');
+  wdCampo('wd-temp', 'temp_piel', (v) => n1(+v) + ' °C');
+  wdCampo('wd-min', 'min_deporte', (v) => ent(v) + ' min');
+  wdCampo('wd-dep', 'deportes', (v) => String(v).replace(/\bactivity\b/g, 'actividad'));
+
+  dash.draw('wd-fecha', (el) => {
+    const src = dash.data('dia');
+    if (!listo(el, src)) return;
+    const d = pFecha(src.data[0].fecha);
+    el.textContent = d ? (DIAL[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MESL[d.getUTCMonth()] + ' de ' + d.getUTCFullYear()) : '—';
+  });
+
+  dash.draw('wd-estado', (el) => {
+    const src = dash.data('dia');
+    if (!listo(el, src)) { el.removeAttribute('data-estado'); return; }
+    const e = src.data[0].estado;
+    if (!e) { el.textContent = 'sin registro'; el.removeAttribute('data-estado'); return; }
+    el.textContent = e;
+    el.setAttribute('data-estado', e);
+  });
+
+  dash.draw('wd-etapas', {
+    mount: (el) => ({t: null}),
+    update: (el, hecho) => {
+      const src = dash.data('dia');
+      if (src.status === 'loading') { el.replaceChildren(); return; }
+      el.classList.remove('dash-skeleton');
+      const r = (src.status === 'ok' && src.data && src.data[0]) ? src.data[0] : null;
+      const partes = [
+        {k: 'profundo', eti: 'Profundo', v: num(r && r.profundo_h), c: dash.colors[0]},
+        {k: 'rem', eti: 'REM', v: num(r && r.rem_h), c: dash.colors[1] || css('--cds-chart-muted')},
+        {k: 'ligero', eti: 'Ligero', v: num(r && r.ligero_h), c: css('--cds-chart-muted')},
+        {k: 'despierto', eti: 'Despierto', v: num(r && r.despierto_h), c: css('--cds-chart-reference')},
+      ].filter((x) => x.v !== null && x.v > 0);
+      const total = d3.sum(partes, (x) => x.v);
+      el.replaceChildren();
+      if (!total) { el.textContent = '—'; return; }
+      const lz = lienzo(el, 54, 'Etapas de sueño de la noche seleccionada');
+      hecho.t = tip(el);
+      const x = d3.scaleLinear().domain([0, total]).range([0, lz.w]);
+      let acc = 0;
+      partes.forEach((pt) => {
+        const x0 = x(acc); acc += pt.v;
+        lz.svg.append('rect')
+          .attr('x', x0).attr('y', 6).attr('width', Math.max(1, x(acc) - x0)).attr('height', 26)
+          .attr('rx', 2).style('fill', pt.c)
+          .on('pointerenter pointermove', function (ev) {
+            hecho.t.mostrar({titulo: pt.eti, lineas: [n1(pt.v) + ' h', Math.round(pt.v / total * 100) + '% de la noche']},
+              d3.pointer(ev, el)[0], 34);
+          })
+          .on('pointerleave', () => hecho.t.ocultar());
+        if (x(acc) - x0 > 42) {
+          lz.svg.append('text').attr('x', (x0 + x(acc)) / 2).attr('y', 48)
+            .attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)')
+            .style('font-size', 'var(--cds-font-size-caption)').style('font-family', 'var(--hud-mono)')
+            .text(n1(pt.v) + ' h');
+        }
+      });
+    },
+  });
+
+  dash.draw('wd-tira', {
+    mount: (el) => ({t: null}),
+    update: (el, hecho) => {
+      const src = dash.data('whoop_diario');
+      if (!listo(el, src)) return;
+      const filas = src.data.filter((r) => r && r.fecha);
+      if (!filas.length) { el.textContent = '—'; return; }
+      const sel = wdSel();
+      const alto = 190, mT = 12, mB = 30;
+      el.replaceChildren();
+      const lz = lienzo(el, alto, 'Recuperación diaria de los últimos 120 días. Toca un día para abrirlo.');
+      hecho.t = tip(el);
+      const w = lz.w;
+      const y = d3.scaleLinear().domain([0, 100]).range([alto - mB, mT]);
+      const ejeY = lz.svg.append('g').attr('class', 'axis').attr('transform', 'translate(34,0)')
+        .call(d3.axisLeft(y).ticks(4).tickFormat((d) => d + '%').tickSize(0))
+        .call((g) => g.select('.domain').remove());
+      const mIzq = Math.max(34, anchoEje(ejeY));
+      ejeY.attr('transform', 'translate(' + mIzq + ',0)');
+      const x = d3.scaleBand().domain(filas.map((r) => r.fecha)).range([mIzq, w - 4]).padding(0.18);
+      [34, 67].forEach((v) => {
+        lz.svg.append('line').attr('x1', mIzq).attr('x2', w - 4).attr('y1', y(v)).attr('y2', y(v))
+          .style('stroke', css('--cds-chart-reference')).style('stroke-dasharray', '3 3');
+      });
+      lz.svg.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + (alto - mB) + ')')
+        .call(d3.axisBottom(x).tickValues(filas.filter((r) => r.fecha.slice(-2) === '01').map((r) => r.fecha))
+          .tickFormat((s) => fMes(s.slice(0, 7))).tickSize(0).tickPadding(8))
+        .call((g) => g.select('.domain').remove());
+      const bw = Math.max(1, x.bandwidth());
+      lz.svg.selectAll('rect.d').data(filas).join('rect').attr('class', 'd')
+        .attr('x', (r) => x(r.fecha)).attr('width', bw)
+        .attr('y', (r) => num(r.recuperacion) === null ? y(0) - 2 : y(num(r.recuperacion)))
+        .attr('height', (r) => num(r.recuperacion) === null ? 2 : Math.max(1, y(0) - y(num(r.recuperacion))))
+        .attr('rx', bw > 3 ? 1 : 0)
+        .style('fill', (r) => wdColor(r.estado))
+        .style('opacity', (r) => (sel && r.fecha === sel.fecha) ? 1 : 0.62)
+        .style('stroke', (r) => (sel && r.fecha === sel.fecha) ? css('--color-fg') : 'none')
+        .style('stroke-width', 1)
+        .on('pointerenter pointermove', function (ev, r) {
+          const lineas = num(r.recuperacion) === null ? ['Sin registro de WHOOP']
+            : ['Recuperación ' + r.recuperacion + '%',
+               r.hrv ? 'HRV ' + r.hrv + ' ms' : null,
+               r.sueno_h ? 'Sueño ' + n1(+r.sueno_h) + ' h' : null,
+               r.esfuerzo ? 'Esfuerzo ' + r.esfuerzo : null].filter(Boolean);
+          hecho.t.mostrar({titulo: fDia(pFecha(r.fecha)), lineas}, d3.pointer(ev, el)[0], y(0));
+        })
+        .on('pointerleave', () => hecho.t.ocultar())
+        .on('click', (ev, r) => dash.setParams({dia: r.fecha}));
+    },
+  });
+
+  document.querySelectorAll('#whoop-dia .hud-key[data-wdkey]').forEach((i) => {
+    const k = i.getAttribute('data-wdkey');
+    i.style.background = k === 'profundo' ? dash.colors[0]
+      : k === 'rem' ? (dash.colors[1] || css('--cds-chart-muted'))
+      : k === 'ligero' ? css('--cds-chart-muted') : css('--cds-chart-reference');
+  });
+
+  document.querySelectorAll('#whoop-dia .wd-btn[data-wd]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const filas = wdDias(), sel = wdSel();
+      if (!filas.length) return;
+      const que = b.getAttribute('data-wd');
+      if (que === 'ultimo') { dash.setParams({dia: null}); return; }
+      const i = sel ? filas.findIndex((r) => r.fecha === sel.fecha) : filas.length - 1;
+      const j = Math.max(0, Math.min(filas.length - 1, i + (que === 'next' ? 1 : -1)));
+      dash.setParams({dia: filas[j].fecha});
+    });
+  });
+
 })();
 </script>
