@@ -636,6 +636,21 @@
     return Math.ceil(max) + 12;
   }
 
+  // Mantiene cada etiqueta dentro del lienzo en vez de dejar que el borde la corte.
+  function dentro(g, izq, der) {
+    g.selectAll('text').each(function () {
+      const largo = this.getComputedTextLength ? this.getComputedTextLength() : 0;
+      if (!largo) return;
+      const x = +this.getAttribute('x') || 0;
+      const anc = this.getAttribute('text-anchor') || 'start';
+      let i = anc === 'middle' ? x - largo / 2 : (anc === 'end' ? x - largo : x);
+      if (i + largo > der) i = der - largo;
+      if (i < izq) i = izq;
+      this.setAttribute('text-anchor', 'start');
+      this.setAttribute('x', i);
+    });
+  }
+
   function lienzo(el, alto, etiqueta) {
     el.replaceChildren();
     const w = Math.max(220, el.clientWidth || 280);
@@ -919,6 +934,7 @@
         .selectAll('text').data(datos.filter((d, i) => i % paso === 0)).join('text')
         .attr('x', (d) => x(+d.f) + x.bandwidth() / 2).attr('text-anchor', 'middle').attr('dy', '0.9em')
         .style('font-size', '11px').text((d) => fDia(d.f));
+      dentro(svg.select('g.axis:last-of-type'), 0, w);
     }
   });
 
@@ -957,6 +973,7 @@
         .style('font-size', '11px').style('font-variant-numeric', 'tabular-nums')
         .style('fill', css('--cds-text-secondary'))
         .text((d) => d.m + ' min');
+      dentro(svg.selectAll('g').filter(function () { return this === svg.node().lastChild; }), izq, w);
     }
   });
 
@@ -1522,7 +1539,8 @@
       lz.svg.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + (alto - mB) + ')')
         .call(d3.axisBottom(x).tickValues(filas.filter((r) => r.fecha.slice(-2) === '01').map((r) => r.fecha))
           .tickFormat((s) => fMes(s.slice(0, 7))).tickSize(0).tickPadding(8))
-        .call((g) => g.select('.domain').remove());
+        .call((g) => g.select('.domain').remove())
+        .call((g) => dentro(g, 0, w));
       const bw = Math.max(1, x.bandwidth());
       lz.svg.selectAll('rect.d').data(filas).join('rect').attr('class', 'd')
         .attr('x', (r) => x(r.fecha)).attr('width', bw)
