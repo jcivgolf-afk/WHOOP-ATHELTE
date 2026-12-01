@@ -6,5 +6,3 @@
 # Temporales del skill de diseno
 .taste-skill/
 
-# Credenciales de la API de WHOOP (no se suben por defecto)
-data/whoop_auth.json
