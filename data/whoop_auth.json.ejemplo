@@ -1,0 +1,6 @@
+{
+  "client_id": "AQUI_VA_EL_CLIENT_ID",
+  "client_secret": "AQUI_VA_EL_CLIENT_SECRET",
+  "refresh_token": "AQUI_VA_EL_REFRESH_TOKEN",
+  "nota": "Copia este archivo como data/whoop_auth.json y llena los tres valores. El refresh_token rota en cada uso y el script lo reescribe solo. Las credenciales salen de developer-dashboard.whoop.com y se pueden revocar ahi en cualquier momento."
+}

@@ -373,7 +373,9 @@ protocolo de semana de torneo de abajo.
 
 | Qué | Dónde |
 | --- | --- |
-| Descargar datos de WHOOP | Doble clic en `~/Desktop/WHOOP.command`. Guarda `~/Downloads/whoop_data.json` |
+| **Bajar WHOOP desde la nube (API oficial)** | `python3 scripts/whoop_sync.py` (últimos 30 días) · `--full` para toda la historia |
+| Credenciales de la API de WHOOP | `data/whoop_auth.json` (client_id, client_secret, refresh_token que **rota en cada uso**) |
+| Descargar datos de WHOOP desde su Mac | Doble clic en `~/Desktop/WHOOP.command`. Guarda `~/Downloads/whoop_data.json` |
 | Analizar WHOOP | `python3 scripts/analizar_whoop.py ~/Downloads/whoop_data.json` |
 | Plan hasta la carrera | `data/plan.csv` |
 | Registro de sesiones | `registro/sesiones.csv` |
