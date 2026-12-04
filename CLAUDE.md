@@ -270,7 +270,8 @@ protocolo de semana de torneo de abajo.
 | T-7 a T-5 | Última sesión de fuerza pesada (puede incluir pierna). Calidad aeróbica corta. |
 | T-4 a T-3 | Sin pierna pesada. Tren superior ligero y core. Rodaje suave o bici Z2. |
 | T-2 a T-1 | Solo movilidad, activación y bici suave. Ronda de práctica como prioridad. Dormir. |
-| Días de torneo | Antes: 10–15 min de movilidad y activación con ligas. Después: estirar, contraste, botas, comer. Gym opcional **después** de la ronda, máx 20–25 min de tren superior y core, 1–2 veces en la semana. Nada de HIIT ni correr. |
+| Días de torneo | Antes: 10–15 min de movilidad y activación con ligas. Después: estirar, contraste, botas, comer. Gym opcional **después** de la ronda, máx 20–25 min de tren superior y core, 1–2 veces en la semana. Nada de HIIT. |
+| Aeróbico en semana de torneo | **Siempre después de la ronda, nunca antes.** En días de práctica: bici Z2 25–30 min (techo 145) o trote muy suave de **1–3 km** (techo 150). José lo ha hecho en semanas de torneo y le funciona. En días de competencia: nada, salvo 15 min de bici en Z1 si se siente acartonado. |
 | Si falla el corte | Día de descanso y regreso al plan normal. |
 | T+1 | Recuperación activa. Revisar cómo jugó y qué le dolió. |
 
