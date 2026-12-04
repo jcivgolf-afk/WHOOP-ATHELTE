@@ -60,9 +60,12 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
   - 22–25 oct: torneo en Johannesburgo, Sudáfrica. **Falló el corte por 1 golpe** (con jet lag de 8 h y altitud de ~1,750 m).
   - 3–7 nov: torneo. 12 nov: otro torneo.
   - **9–11 dic: torneo de la Gira Mexicana en el Club Campestre de León, Guanajuato (~1,800 m).**
-    Tres rondas: miércoles, jueves y viernes. Viaja el domingo 6 y juega rondas de práctica el 7 y el 8.
-    Cae en la semana previa al Medio Maratón CDMX del 13 dic: el torneo manda. El ensayo general se
-    queda el sábado 5 (T-4) y se acorta a 14 km.
+    Tres rondas: miércoles, jueves y viernes. **Viaja el domingo 6**, rondas de práctica el **lunes 7 y
+    martes 8**, competencia **miércoles 9, jueves 10 y viernes 11**. El **viernes 11, al terminar la última
+    ronda, viaja en coche de León a CDMX** (~4.5 h). Sábado 12 libre en CDMX y domingo 13 el medio maratón.
+    El torneo manda sobre la carrera. El ensayo general se queda el sábado 5 (T-4) y se acorta a 14 km.
+    **Lo bueno:** son 7 días seguidos en altitud (León 1,800 m, CDMX 2,240 m) antes de correr. **Lo malo:**
+    llega a la carrera con 5 días de golf y 4.5 h de coche en las piernas.
   - Hasta enero 2027 **no puede jugar torneos sancionados por el PGA**.
 - **2027 — el plan real:**
   - **Enero y febrero: campaña de Monday Qualifiers** del PGA Tour y del Korn Ferry Tour. Quiere jugar
