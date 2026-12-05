@@ -1,7 +1,7 @@
 {
   "client_id": "1bc78735-0363-48cf-aa7d-c1c728535da2",
   "client_secret": "372d145df979bdd04361d451451c6b06ddae2a58595276aa1a70473f6a90cddf",
-  "refresh_token": "ZunbqoeEfxwMP6fhi5dsPKZMLw4mZESGnZpYj23n_DE.dNCuz1RJXvcXXT9x7gDFGpXriN6ETYt5cYT1__2dfBg",
+  "refresh_token": "iVBJHBQtA_w_5rHn21Pj4UYgknbLFI6db2xwa-E1YTI.FIKqlj9QIDd72lwEATLcQzYRvdDxP5AWB2F2aGjsBMU",
   "nota": "App de WHOOP de Jose, solo lectura. El refresh_token rota en cada uso y el script lo reescribe solo. Revocable en developer-dashboard.whoop.com",
-  "ultima_renovacion": "2026-12-04T14:16:08"
+  "ultima_renovacion": "2026-12-05T12:47:21"
 }
