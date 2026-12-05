@@ -353,8 +353,10 @@ protocolo de semana de torneo de abajo.
 | Jugo de betabel (por probar) | 2–3 h antes de la carrera; probar antes en un entrenamiento |
 
 - **Antidopaje:** solo productos con sello **NSF for Sport** o **Informed Choice**.
-- **Hierro y vitamina D:** no suplementar sin análisis de sangre. Recomendado: ferritina, vitamina D y biometría
-  antes de la temporada de enero. **[COMPLETAR: resultados]**
+- **Hierro: DESBLOQUEADO y la respuesta es NO.** Análisis del 8 nov 2026: ferritina 125, hierro 155,
+  saturación 44%, hemoglobina 14.9. No hay deficiencia; suplementar haría daño. Cerrado.
+- **Vitamina D: SIGUE BLOQUEADA.** No se midió en ese panel. Hace falta un 25-OH vitamina D.
+- Resultados completos y lista de pendientes: `data/analisis_sangre.md`.
 
 ---
 
@@ -500,7 +502,8 @@ minutos por deporte, metas, carreras, plan, **calendario 2027** y suplementos.
 - [ ] Confirmar con el Tour qué torneos de enero y febrero 2027 tienen **qualifier abierto**
 - [ ] Confirmar si los eventos del Korn Ferry Tour en Latinoamérica ofrecen qualifier abierto sin status
 - [ ] Registro de jugador para open qualifying del PGA Tour (BlueGolf / pgatourhq), si no lo tiene vigente
-- [ ] Resultados de análisis de sangre (lista en `data/analisis_sangre.md`)
+- [x] Análisis de sangre del 8 nov 2026 (`data/salud/biomarcadores_2026-11-08.csv`). **Falta pedir:**
+      25-OH vitamina D, testosterona total y libre, T3 libre, B12, folato, y repetir CK y BUN en reposo
 - [ ] Confirmar certificación antidopaje (NSF for Sport / Informed Sport) de creatina, magnesio, LMNT y Maurten
 - [ ] Marcas y lotes de cada suplemento que usa hoy
 - [ ] Peso de referencia actual (WHOOP dice 75 kg; confirmar en balanza en ayunas)
@@ -550,7 +553,11 @@ La creatina **no se suspende** en semana de torneo ni en descarga: su efecto es 
 5. Nada nuevo en semana de torneo ni en semana de carrera.
 
 ### Reglas médicas
-- **Hierro y vitamina D: bloqueados hasta tener análisis.** Suplementar hierro sin ferritina puede hacer daño.
+- **Hierro: ya hay análisis (8 nov 2026) y NO se suplementa.** Ferritina 125, saturación 44%: está bien.
+- **Vitamina D: bloqueada.** No se midió. Hasta tener el 25-OH, no entra.
+- **Fuera de rango en ese panel:** CK 388, BUN 26, BUN/creatinina 23.6, globulina 1.7, A/G 2.8, monocitos 9%,
+  AIP 0.26. El patrón de BUN alto con osmolalidad 292 apunta a **deshidratación crónica**: subirle el agua.
+  CK elevada es esperable entrenando duro. **Repetir CK y BUN en reposo** después del medio maratón.
 - Nada de dosis de medicamentos de receta: eso es con su médico. Tú le ayudas a preparar las preguntas.
 - **Hombro izquierdo:** sin diagnóstico registrado desde agosto 2026. Hasta tenerlo, nada de press pesado
   por arriba de la cabeza, y se pregunta cómo está antes de cualquier sesión de empuje.
