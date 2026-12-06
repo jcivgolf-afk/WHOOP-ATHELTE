@@ -394,6 +394,7 @@ protocolo de semana de torneo de abajo.
 | Reporte de control del cuerpo | `python3 scripts/reporte_cuerpo.py` |
 | **Calendario de torneos 2027** | `data/calendario_2027.csv` |
 | **Su calendario objetivo 2027** | `data/calendario_2027_jose.csv` |
+| **Actualizar el tablero (diario)** | `python3 scripts/actualizar_tablero.py` — hace todo y dice qué subir |
 | **Curva de rendimiento** | `python3 scripts/curva_rendimiento.py` → `dashboard/forma.csv` |
 | **Curva planeada** | `dashboard/plan_forma.csv` |
 | **Datos de golf** (leaderboards, calendarios, perfiles) | `sports-skills golf ...` — ver sección 18 |
@@ -425,6 +426,10 @@ esfuerzo, pulso, distancia, minutos por zona).
    ```
 7. Al final, una sola pregunta: **"¿Cómo amaneciste del 1 al 10 y te duele algo?"**
    Con su respuesta llenas la fila de hoy en `registro/cuerpo.csv`.
+8. **Actualiza el Centro de Mando. TODOS LOS DÍAS, lo pidió él.** Corre
+   `python3 scripts/actualizar_tablero.py`: baja WHOOP, regenera los CSV, recalcula la curva y
+   te dice **cuáles cambiaron**. Sube al artifact solo esos y escribe el `url` nuevo en su
+   `datasets/<id>`. Si una cifra que José ya vio cambió, dile el número viejo y el nuevo.
 
 ### Registrar suplementos y cuerpo
 - Cuando José diga qué tomó ("creatina y magnesio", "me tomé el gel"), **tú** agregas las filas a
@@ -444,8 +449,18 @@ José quiere **ver el proceso**, no solo leerlo. Su tablero vive en
 https://claude.ai/artifact/838FvtGvKxk9Gofvt3XwoV y tiene estilo futurista: consola HUD, tipografía
 monoespaciada en mayúsculas para las etiquetas, acento cian, esquinas marcadas en cada módulo.
 
-**Regla: cada vez que trabajen con datos nuevos, actualiza el tablero en la misma sesión.** No crees uno
-nuevo cada vez: actualiza ese mismo enlace para que el historial no se rompa.
+**Regla: el tablero se actualiza TODOS LOS DÍAS**, en el check-in, aunque no haya pasado nada grande.
+José lo pidió así el 6 de diciembre de 2026. No crees uno nuevo nunca: actualiza ese mismo enlace
+para que el historial no se rompa.
+
+**Un solo comando hace toda la preparación:**
+
+```bash
+python3 scripts/actualizar_tablero.py
+```
+
+Baja WHOOP, regenera los CSV, recalcula la curva y **lista los archivos que cambiaron** comparando
+contra `dashboard/.huellas.json`. Solo esos se suben al artifact.
 
 Qué hacer cuando llegue un export nuevo de WHOOP:
 1. Corre `python3 scripts/reporte_cuerpo.py` y `python3 scripts/analizar_whoop.py data/whoop/whoop_data.json`.
