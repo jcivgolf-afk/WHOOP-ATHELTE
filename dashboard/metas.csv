@@ -1,7 +1,7 @@
 meta,unidad,actual,objetivo,fecha_limite,direccion
-Cero dias en rojo por mes,dias,2,0,2027-03-31,bajar
+Cero dias en rojo por mes,dias,0,0,2027-03-31,bajar
 VO2max,ml/kg/min,58,62,2027-03-31,subir
-Tiempo corriendo en Z2,%,11,50,2027-01-31,subir
-HRV promedio,ms,136.7,144,2027-03-31,subir
-FC en reposo,lpm,50.5,47.5,2027-03-31,bajar
+Tiempo corriendo en Z2,%,44,50,2027-01-31,subir
+HRV promedio,ms,134.3,144,2027-03-31,subir
+FC en reposo,lpm,49.4,47.5,2027-03-31,bajar
 5k,min,26.8,21.67,2028-05-31,bajar

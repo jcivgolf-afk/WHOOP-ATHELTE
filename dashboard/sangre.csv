@@ -1,0 +1,59 @@
+grupo,biomarcador,valor,unidad,estado,nota,fecha
+Hierro y sangre,Ferritin,125,ng/mL,Óptimo,Excelente para atleta de resistencia. NO suplementar hierro.,2026-11-08
+Hierro y sangre,Hematocrit,44,%,Óptimo,,2026-11-08
+Hierro y sangre,Hemoglobin,14.9,g/dL,Óptimo,,2026-11-08
+Hierro y sangre,Iron,155,mcg/dL,Óptimo,,2026-11-08
+Hierro y sangre,Iron % Saturation,44,%,Suficiente,Buena. Confirma que no hay deficiencia de hierro.,2026-11-08
+Hierro y sangre,Mean Corpuscular Hemoglobin (MCH),31.4,pg,Óptimo,,2026-11-08
+Hierro y sangre,Mean Corpuscular Hemoglobin Concentration (MCHC),33.8,g/dL,Óptimo,,2026-11-08
+Hierro y sangre,Mean Corpuscular Volume (MCV),93,fL,Óptimo,,2026-11-08
+Hierro y sangre,Mean Platelet Volume (MPV),8.1,fL,Óptimo,,2026-11-08
+Hierro y sangre,Platelets,290,Thousand/uL,Óptimo,,2026-11-08
+Hierro y sangre,Red Blood Cell Count (RBC),4.7,Million/uL,Óptimo,,2026-11-08
+Hierro y sangre,Red Cell Distribution Width (RDW),13.1,%,Suficiente,,2026-11-08
+Hierro y sangre,Total Iron-Binding Capacity (TIBC),352,mcg/dL,Óptimo,,2026-11-08
+Musculo y rinon,BUN/Creatinine Ratio,23.64,,Fuera del rango,Arriba de 20 apunta a deshidratacion.,2026-11-08
+Musculo y rinon,Blood Urea Nitrogen,26,mg/dL,Fuera del rango,Alto por deshidratacion y dieta alta en proteina. Rinon normal.,2026-11-08
+Musculo y rinon,Creatine Kinase (CK),388,U/L,Fuera del rango,Dano muscular por entrenamiento. Repetir en reposo.,2026-11-08
+Musculo y rinon,Creatinine,1.1,mg/dL,Óptimo,,2026-11-08
+Musculo y rinon,Estimated Glomerular Filtration Rate (eGFR),94,mL/min/1.73m2,Suficiente,,2026-11-08
+Musculo y rinon,Plasma Osmolality,292,mOsm/kg,Suficiente,Borde alto: refuerza la hipotesis de deshidratacion.,2026-11-08
+Musculo y rinon,Uric Acid (UA),5.6,mg/dL,Suficiente,,2026-11-08
+Metabolico,Glucose,85,mg/dL,Óptimo,,2026-11-08
+Metabolico,HOMA-IR Score,0.8,,Óptimo,Sensibilidad a la insulina de libro.,2026-11-08
+Metabolico,Insulin,3.6,uIU/mL,Óptimo,,2026-11-08
+Lipidos,Atherogenic Index of Plasma (AIP),0.26,index,Fuera del rango,"Riesgo intermedio, por el HDL bajo y no por los trigliceridos.",2026-11-08
+Lipidos,Cholesterol / HDL Ratio,3.1,,Suficiente,,2026-11-08
+Lipidos,HDL Cholesterol,42,mg/dL,Suficiente,Bajo para un atleta de resistencia. Es lo que jala el AIP.,2026-11-08
+Lipidos,LDL Cholesterol,74,mg/dL,Suficiente,,2026-11-08
+Lipidos,LDL/HDL Ratio,1.8,ratio,Óptimo,,2026-11-08
+Lipidos,Remnant Cholesterol,16,mg/dL,Óptimo,,2026-11-08
+Lipidos,Total Cholesterol,132,mg/dL,Óptimo,,2026-11-08
+Lipidos,Triglycerides,77,mg/dL,Óptimo,,2026-11-08
+Lipidos,Triglycerides/HDL Ratio,1.8,ratio,Suficiente,,2026-11-08
+Inmune,Monocyte %,9,%,Fuera del rango,Apenas arriba. Con hs-CRP de 0.3 no apunta a infeccion.,2026-11-08
+Inmune,Basophil %,0,%,Óptimo,,2026-11-08
+Inmune,Eosinophil %,4,%,Óptimo,,2026-11-08
+Inmune,High-Sensitivity C-Reactive Protein (hs-CRP),0.3,mg/L,Óptimo,Inflamacion sistemica casi nula.,2026-11-08
+Inmune,Lymphocyte %,43,%,Óptimo,,2026-11-08
+Inmune,Neutrophil %,44,%,Óptimo,,2026-11-08
+Inmune,White Blood Cells (WBC),6.2,Thousand/uL,Óptimo,,2026-11-08
+Higado,Albumin/Globulin Ratio,2.8,,Fuera del rango,Alta como consecuencia de la globulina baja.,2026-11-08
+Higado,Globulin,1.7,g/dL,Fuera del rango,Baja. Con proteina total y albumina normales suele ser benigno.,2026-11-08
+Higado,Alanine Aminotransferase (ALT),19,U/L,Óptimo,,2026-11-08
+Higado,Albumin,4.8,g/dL,Óptimo,,2026-11-08
+Higado,Alkaline Phosphatase (ALP),48,U/L,Óptimo,,2026-11-08
+Higado,Aspartate Aminotransferase (AST),24,U/L,Óptimo,,2026-11-08
+Higado,FIB-4 Index,0.44,index,Óptimo,,2026-11-08
+Higado,Gamma-Glutamyl Transferase (GGT),15,U/L,Óptimo,,2026-11-08
+Higado,Total Bilirubin,0.8,mg/dL,Óptimo,,2026-11-08
+Higado,Total Protein,6.4,g/dL,Óptimo,,2026-11-08
+Tiroides,Free T4 (FT4),0.8,ng/dL,Suficiente,En rango bajo. Falta T3 libre para cerrar el panel.,2026-11-08
+Tiroides,Thyroid-Stimulating Hormone (TSH),0.6,mIU/L,Óptimo,,2026-11-08
+Electrolitos,Calcium,9.6,mg/dL,Óptimo,,2026-11-08
+Electrolitos,Chloride,105,mmol/L,Óptimo,,2026-11-08
+Electrolitos,Corrected Calcium,9,mg/dL,Óptimo,,2026-11-08
+Electrolitos,Magnesium,2.1,mg/dL,Óptimo,,2026-11-08
+Electrolitos,Phosphorus,4,mg/dL,Suficiente,,2026-11-08
+Electrolitos,Potassium,4.6,mmol/L,Óptimo,,2026-11-08
+Electrolitos,Sodium,139,mmol/L,Óptimo,,2026-11-08

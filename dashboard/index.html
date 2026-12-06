@@ -171,6 +171,13 @@
 .wd-barra{min-height:58px;position:relative;margin-top:var(--cds-gap-md)}
 .wd-dep{margin:var(--cds-gap-md) 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
 .wd-tira rect{cursor:pointer}
+
+/* --- Analisis de sangre --- */
+.sg-estado{font-family:var(--hud-mono);font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.sg-estado[data-e="Fuera del rango"]{color:var(--color-bad)}
+.sg-estado[data-e="Suficiente"]{color:var(--color-warn)}
+.sg-estado[data-e="Óptimo"]{color:var(--color-ok)}
+.sg-nota{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 </style>
 
 <div class="hud">
@@ -481,6 +488,57 @@
         </table>
       </div>
     </div>
+  </section>
+
+  <section class="hud-sec" id="sangre">
+    <h2 class="hud-h2">Análisis de sangre</h2>
+    <p class="hud-note">Panel del 8 de noviembre de 2026, tomado en plena carga de entrenamiento. Esto es lectura de entrenador, no un diagnóstico: las decisiones médicas son de su médico.</p>
+
+    <div class="hud-grid hud-grid-4">
+      <article class="hud-mod">
+        <div class="hud-label">Óptimos</div>
+        <div class="hud-big" data-draw="sg-opt" data-source="conteo_sangre" data-field="valor" data-where="estado=%C3%93ptimo">—</div>
+        <div class="hud-sub">de 58 medidos</div>
+      </article>
+      <article class="hud-mod">
+        <div class="hud-label">Suficientes</div>
+        <div class="hud-big" data-draw="sg-suf" data-source="conteo_sangre" data-field="valor" data-where="estado=Suficiente">—</div>
+        <div class="hud-sub">se vigilan</div>
+      </article>
+      <article class="hud-mod">
+        <div class="hud-label">Fuera de rango</div>
+        <div class="hud-big" data-draw="sg-fue" data-source="conteo_sangre" data-field="valor" data-where="estado=Fuera%20del%20rango">—</div>
+        <div class="hud-sub">ninguno es enfermedad</div>
+      </article>
+      <article class="hud-mod">
+        <div class="hud-label">Ferritina</div>
+        <div class="hud-big"><span data-draw="sg-fer" data-source="sangre" data-field="valor" data-where="biomarcador=Ferritin">—</span><span class="hud-unit">ng/mL</span></div>
+        <div class="hud-sub">hierro resuelto: no se suplementa</div>
+      </article>
+    </div>
+
+    <p class="hud-note">Los siete fuera de rango cuentan dos historias, no siete: <b>CK 388</b> es daño muscular por entrenar duro antes de la toma, y <b>BUN 26 con BUN/creatinina 23.6 y osmolalidad 292</b> es deshidratación más dieta alta en proteína, con el riñón normal (creatinina 1.1, filtrado 94). <b>La vitamina D sigue bloqueada porque no se midió.</b></p>
+
+    <div class="hud-filtro">
+      <label for="filtro-grupo">Grupo</label>
+      <select class="dash-select" id="filtro-grupo" data-draw="sg-select" data-source="sangre"></select>
+      <span class="hud-sub" data-draw="n-sangre">—</span>
+    </div>
+    <div class="hud-mod">
+      <div class="hud-scroll hud-cap">
+        <table class="hud-table" data-source="sangre" data-row-key="biomarcador">
+          <thead><tr>
+            <th data-field="biomarcador">Biomarcador</th>
+            <th data-field="valor">Valor</th>
+            <th data-field="estado">Estado</th>
+            <th class="wrap" data-field="nota">Lectura</th>
+          </tr></thead>
+          <tbody data-draw="t-sangre"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="hud-note"><b>Falta pedirle al médico:</b> 25-OH vitamina D, testosterona total y libre, T3 libre, vitamina B12, folato, y repetir CK y BUN en reposo con 48 horas sin entrenar.</p>
   </section>
 
   <section class="hud-sec" id="suplementos">
@@ -1581,6 +1639,70 @@
       const j = Math.max(0, Math.min(filas.length - 1, i + (que === 'next' ? 1 : -1)));
       dash.setParams({dia: filas[j].fecha});
     });
+  });
+
+  /* ---------- analisis de sangre ---------- */
+
+  dash.calc('conteo_sangre', {
+    title: 'Cuántos biomarcadores en cada estado',
+    description: 'Cuenta las filas del panel de sangre por estado.',
+    inputs: ['sangre'],
+    fn: (sangre) => {
+      const cuenta = {};
+      (sangre || []).forEach((r) => { if (r && r.estado) cuenta[r.estado] = (cuenta[r.estado] || 0) + 1; });
+      return Object.keys(cuenta).map((estado) => ({estado, valor: cuenta[estado]}));
+    },
+  });
+
+  function sgFig(nombre) {
+    dash.draw(nombre, (el) => {
+      const d = el.dataset, src = dash.data(d.source);
+      if (!listo(el, src)) return;
+      const par = d.where.split('=');
+      const col = decodeURIComponent(par[0]), val = decodeURIComponent(par[1]);
+      const fila = src.data.find((r) => String(r[col] ?? '') === val);
+      el.textContent = fila ? String(fila[d.field]) : '—';
+    });
+  }
+  ['sg-opt', 'sg-suf', 'sg-fue', 'sg-fer'].forEach(sgFig);
+
+  dash.draw('sg-select', (sel) => {
+    const src = dash.data('sangre');
+    const grupos = src.status === 'ok' ? [...new Set(src.data.map((r) => r.grupo))] : [];
+    sel.replaceChildren(new Option('Todos los grupos', ''), ...grupos.map((g) => new Option(g, g)));
+  });
+
+  dash.draw('t-sangre', (el) => {
+    const src = dash.data('sangre');
+    el.replaceChildren();
+    if (src.status !== 'ok') return;
+    el.classList.remove('dash-skeleton');
+    const sel = document.getElementById('filtro-grupo');
+    const filtro = sel ? sel.value : '';
+    src.data.filter((r) => !filtro || r.grupo === filtro).forEach((r) => {
+      const tr = document.createElement('tr');
+      celda(tr, r.biomarcador, 'wrap');
+      celda(tr, (r.valor + ' ' + (r.unidad || '')).trim());
+      const td = document.createElement('td');
+      const sp = document.createElement('span');
+      sp.className = 'sg-estado'; sp.setAttribute('data-e', r.estado); sp.textContent = r.estado;
+      td.appendChild(sp); tr.appendChild(td);
+      celda(tr, r.nota || '', 'wrap sg-nota');
+      el.appendChild(tr);
+    });
+  });
+
+  dash.draw('n-sangre', (el) => {
+    const src = dash.data('sangre');
+    if (!listo(el, src)) return;
+    const sel = document.getElementById('filtro-grupo');
+    const filtro = sel ? sel.value : '';
+    const n = src.data.filter((r) => !filtro || r.grupo === filtro).length;
+    el.textContent = n + (n === 1 ? ' biomarcador' : ' biomarcadores');
+  });
+
+  document.querySelectorAll('#filtro-grupo').forEach((sel) => {
+    sel.addEventListener('change', () => { dash.draw('t-sangre'); dash.draw('n-sangre'); });
   });
 
 })();
