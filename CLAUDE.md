@@ -86,14 +86,34 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
     De referencia, en 2026 fueron: VidantaWorld Mexico Open del 29 oct al 1 nov, y
     World Wide Technology Championship del 5 al 8 de noviembre. Hay que revisar de nuevo a mitad de 2027.
 
-### Datos de juego **[COMPLETAR]**
-- Promedio de score / stroke average: 
-- Velocidad de bastón (driver) y de bola: 
-- Distancia de carry con driver: 
-- Fortalezas y debilidades (driving, approach, juego corto, putt): 
-- Coach de swing: 
-- Fisioterapeuta / preparador físico: 
-- Caddie: 
+### Datos de juego (de UpGame, 7 rondas del 4 jun al 4 dic de 2026)
+**Usa UpGame** para sus estadísticas. De ahí salen estos números:
+
+| Strokes gained | Valor |
+| --- | --- |
+| **Total** | **+1.09** |
+| Salida | **+0.71** ← su arma |
+| Approach | +0.12 |
+| Juego corto | +0.28 |
+| Putt | **−0.01** ← lo más flojo |
+
+- **Drive 326 yd** de promedio · **60% de fairways** · **73% de greens** · 63% de scrambling · 1.75 putts por green en regulación.
+- **Zona de trabajo (débil): 150–175 yd** (9 hierro y PW). La regla es **dejar el segundo golpe en 100–140 o en 175–250**.
+- Zonas donde gana golpes: 100–125 (+0.12), 175–200 (+0.10), **225–250 (+0.22)**.
+
+| Palo | Base | En altitud (+7%) |
+| --- | --- | --- |
+| Driver | 306 | **327** |
+| Madera 3 | 285 | 305 |
+| Hierro 4 | 244 | 261 |
+| Hierro 7 | 197 | 211 |
+| PW | 147 | 157 |
+| SW | 104 | 111 |
+
+- **Resultado en León 2025:** 211 (−5), **décimo lugar**. 12 hoyos bajo par en 3 rondas.
+- Plan completo hoyo por hoyo: `data/golf/plan_leon_18_hoyos.pdf`.
+
+**[COMPLETAR]:** velocidad de bastón y de bola, coach de swing, fisioterapeuta, preparador físico, caddie.
 
 ### Cuántos Monday Qualifiers hay de verdad (enero–febrero 2027)
 Él dijo "todos los que pueda". Hay que ser honesto con el número: **en el PGA Tour salen unos 4**, no diez.
