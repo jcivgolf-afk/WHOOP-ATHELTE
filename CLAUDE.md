@@ -112,6 +112,8 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
 
 - **Resultado en León 2025:** 211 (−5), **décimo lugar**. 12 hoyos bajo par en 3 rondas.
 - Plan completo hoyo por hoyo: `data/golf/plan_leon_18_hoyos.pdf`.
+  **Ojo: la portada de ese PDF dice "jueves 10 a sábado 12" y eso está mal.** José confirmó el 7 de
+  diciembre que las rondas son **miércoles 9, jueves 10 y viernes 11**. Las fechas buenas son las de él.
 
 **[COMPLETAR]:** velocidad de bastón y de bola, coach de swing, fisioterapeuta, preparador físico, caddie.
 
