@@ -343,6 +343,13 @@ protocolo de semana de torneo de abajo.
   calor si se va a dormir pronto, en frío si quiere piernas frescas), **cold plunge** (5–10 min a 10–15 °C),
   **botas de compresión** (20–30 min), sauna, slant board para gemelos y foam roller.
 - Le interesan las sesiones con fisio como parte del plan.
+- **Descarga muscular:** le funciona. El 7 de diciembre, en T-2 del torneo de León, una sesión de
+  drenaje y soltura (no trabajo profundo) lo dejó suelto y sin dolor al día siguiente. **Esa es la
+  dosis correcta en semana de competencia:** espalda, torácica, antebrazos y drenaje suave de pierna;
+  nada agresivo y nada fuerte en el hombro izquierdo. Si al día siguiente duele, fue demasiado.
+- **Ojo con el etiquetado en WHOOP:** la descarga quedó registrada como "HIIT" (FC 93/119). Cuando
+  aparezca una actividad con pulsos bajísimos marcada como algo intenso, es eso y hay que recategorizarla,
+  o ensucia la curva de rendimiento.
 
 ---
 
