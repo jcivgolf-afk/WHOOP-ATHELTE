@@ -24,14 +24,60 @@ le van a dar gases y peso muerto el domingo.
 
 **También bajo en grasa.** La grasa llena y retrasa el vaciado del estómago.
 
-### Cómo se reparte el sábado
-| Comida | Qué | Carbos |
+### El sábado, por porciones
+
+**DESAYUNO · 7:30 am — 132 g**
+| Porción | Carbos |
+| --- | --- |
+| 3 rebanadas de pan blanco | 45 g |
+| 2 cucharadas de miel | 34 g |
+| 1 plátano mediano | 27 g |
+| 1 vaso (250 ml) de jugo de naranja | 26 g |
+
+**MEDIA MAÑANA · 10:30 am — 57 g**
+| Porción | Carbos |
+| --- | --- |
+| 1 plátano mediano | 27 g |
+| 500 ml de bebida deportiva o jugo | 30 g |
+
+**COMIDA · 1:30 pm — 159 g**
+| Porción | Carbos |
+| --- | --- |
+| 3 tazas de arroz blanco cocido (o pasta) | 135 g |
+| 2 tortillas de maíz | 24 g |
+| 150 g de pechuga de pollo a la plancha | 0 g |
+
+**TARDE · 4:30 pm — 71 g**
+| Porción | Carbos |
+| --- | --- |
+| 3 rebanadas de pan blanco | 45 g |
+| 2 cucharadas de mermelada | 26 g |
+
+**CENA TEMPRANA · 6:30 pm — 123 g**
+| Porción | Carbos |
+| --- | --- |
+| 2 tazas de pasta o arroz blanco | 88 g |
+| 1 papa mediana sin cáscara | 35 g |
+| Pescado blanco o pollo magro | 0 g |
+
+**TOTAL DEL SÁBADO: ~542 g.** Agua con una pizca de sal en cada comida.
+
+### Lista del súper
+Pan blanco de caja · miel · mermelada · 6 plátanos · jugo de naranja · bebida deportiva ·
+arroz blanco · pasta · tortillas de maíz · papas · pechuga de pollo · pescado blanco · LMNT.
+
+### Equivalencias, por si cambia algo
+| Alimento | Porción | Carbos |
 | --- | --- | --- |
-| Desayuno | 3 panes blancos con miel + plátano + jugo | ~130 g |
-| Media mañana | Plátano + jugo o bebida deportiva | ~60 g |
-| Comida (1–2 pm) | Plato grande de arroz blanco o pasta + pollo sin grasa | ~150 g |
-| Tarde | Pan con mermelada + fruta | ~70 g |
-| **Cena temprana (6:30–7 pm)** | **Pasta o arroz, porción normal, NO enorme** | ~120 g |
+| Pan blanco | 1 rebanada | 15 g |
+| Arroz blanco cocido | 1 taza | 45 g |
+| Pasta cocida | 1 taza | 43 g |
+| Papa sin cáscara | 1 mediana | 35 g |
+| Plátano | 1 mediano | 27 g |
+| Tortilla de maíz | 1 pieza | 12 g |
+| Miel | 1 cucharada | 17 g |
+| Mermelada | 1 cucharada | 13 g |
+| Jugo de naranja | 250 ml | 26 g |
 
 **La cena del sábado no es un banquete.** Cenar pesado tarde arruina el sueño.
 Agua con sal durante todo el día: la carga pide sodio para retener el agua.
@@ -43,7 +89,8 @@ lo que se busca. No es grasa y no hay que asustarse.
 | Hora | Qué |
 | --- | --- |
 | **4:00** | Despertar. **LMNT en 500 ml de agua.** |
-| **4:15** | **Desayuno:** 2 panes blancos con miel + plátano. ~100 g de carbohidrato. Nada de fibra, grasa ni lácteos. |
+| **4:15** | **Desayuno, ~100 g:** 2 rebanadas de pan blanco (30 g) + 2 cucharadas de miel (34 g) +
+1 plátano (27 g) + medio vaso de jugo (13 g). **Nada de fibra, grasa ni lácteos.** |
 | **5:45** | **Maurten CAF 100.** |
 | 6:00 | Movilidad y activación. |
 | **6:15** | **SALIDA.** |
