@@ -111,6 +111,11 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
 | SW | 104 | 111 |
 
 - **Resultado en León 2025:** 211 (−5), **décimo lugar**. 12 hoyos bajo par en 3 rondas.
+- **León 2026: 67−68 a dos rondas, −9**, con el líder en −13. **Seis golpes mejor que 2025** a la
+  misma altura (68−72). A dos rondas ya superó por 4 su total del año pasado.
+- **Registro de resultados: `data/golf/resultados.csv`.** Cada ronda se anota con su score y con la
+  recuperación, HRV y sueño de ese día. Eso es lo que va a volver la curva de rendimiento algo suyo
+  y no teoría (sección 19, paso 3).
 - Plan completo hoyo por hoyo: `data/golf/plan_leon_18_hoyos.pdf`.
   **Ojo: la portada de ese PDF dice "jueves 10 a sábado 12" y eso está mal.** José confirmó el 7 de
   diciembre que las rondas son **miércoles 9, jueves 10 y viernes 11**. Las fechas buenas son las de él.
