@@ -100,3 +100,29 @@ lo que se busca. No es grasa y no hay que asustarse.
 - Nada de alcohol el viernes ni el sábado: bloquea la recarga de glucógeno.
 - Nada de exceso de fibra desde el viernes en la tarde.
 - No cargar más de lo dicho: el extra solo pesa.
+
+
+---
+
+## SÁBADO 12 HORA POR HORA (con el viaje León → CDMX)
+
+Armado con salida de León a las 8:30. Si sale a otra hora, se mueve el bloque entero.
+
+| Hora | Qué | Carbos |
+| --- | --- | --- |
+| **7:00** | Despertar. 500 ml de agua con pizca de sal. | — |
+| **7:30** | **DESAYUNO:** 3 rebanadas de pan blanco · 2 cdas de miel · 1 plátano · 1 vaso de jugo (250 ml) | **132 g** |
+| 8:30 | Salir de León. Botellas con agua y LMNT. | — |
+| **10:00** | **PARADA 1.** Caminar 5 min. 1 plátano · 500 ml de bebida deportiva | **57 g** |
+| 11:30 | **PARADA 2.** Caminar 5 min. Agua. | — |
+| 13:00 | Llegada a CDMX. Estirar 10 min al bajar. | — |
+| **13:30** | **COMIDA:** 3 tazas de arroz blanco o pasta · 2 tortillas de maíz · 150 g de pechuga | **159 g** |
+| 15:00 | Recoger número y paquete. | — |
+| **16:00** | **MERIENDA:** 3 rebanadas de pan blanco · 2 cdas de mermelada | **71 g** |
+| **17:30** | **TROTE 3 KM** muy suave + 2 progresivos. Speed 6. | — |
+| **18:30** | **CENA:** 2 tazas de pasta o arroz · 1 papa sin cáscara · pescado o pollo magro | **123 g** |
+| 19:30 | Dejar todo listo para el domingo. | — |
+| 20:30 | Magnesio. | — |
+| **21:00** | **Dormir.** | — |
+
+**Total del día: 542 g.** Agua con una pizca de sal en cada comida.
