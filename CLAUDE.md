@@ -111,8 +111,12 @@ Regla práctica: si un entrenamiento puede costar golpes al día siguiente en un
 | SW | 104 | 111 |
 
 - **Resultado en León 2025:** 211 (−5), **décimo lugar**. 12 hoyos bajo par en 3 rondas.
-- **León 2026: 67−68 a dos rondas, −9**, con el líder en −13. **Seis golpes mejor que 2025** a la
-  misma altura (68−72). A dos rondas ya superó por 4 su total del año pasado.
+- **León 2026: 67−68−68 = 203 (−13).** En 2025 hizo 68−72−71 = 211 (−5) y fue décimo:
+  **ocho golpes mejor en un año, en la misma sede.** El −13 iguala el score que ganó este torneo
+  en 2025. Posición final por confirmar.
+  **El dato de coach:** amaneció en 85%, 78% y 86% las tres mañanas de competencia, con su mejor
+  número el último día. Llegó el domingo en 30% por la altitud y se aclimató en tres noches sin
+  correr, sin gym y durmiendo 8h30 o más. El protocolo de semana de torneo funcionó.
 - **Registro de resultados: `data/golf/resultados.csv`.** Cada ronda se anota con su score y con la
   recuperación, HRV y sueño de ese día. Eso es lo que va a volver la curva de rendimiento algo suyo
   y no teoría (sección 19, paso 3).
