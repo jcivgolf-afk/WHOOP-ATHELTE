@@ -44,20 +44,20 @@ Eso aprieta el sábado: viaje, recoger el paquete, carga de carbohidratos y trot
 - [ ] Playera, short, calcetines, ropa interior — **lo exacto que probó**
 - [ ] **Saucony Endorphin Speed 6**
 - [ ] Gorra, lentes, bloqueador
-- [ ] **1 Maurten CAF 100** (para las 5:45)
+- [ ] **1 Maurten CAF 100** (para las 6:15)
 - [ ] **3 Maurten Gel 100** (km 6, 12, 17)
 - [ ] **10 SaltStick FastChews** (km 5, 10, 15, 20)
-- [ ] 1 LMNT para las 4:00 am
+- [ ] 1 LMNT para las 4:10 am
 - [ ] Desayuno del domingo ya comprado y a la mano
-- [ ] Capa desechable para el frío de la salida (6:15 am en CDMX es frío)
+- [ ] Capa desechable para el frío de la salida (6:45 am en CDMX es frío)
 - [ ] Reloj cargado
-- [ ] Alarma a las **4:00 am**
+- [ ] Alarma a las **4:10 am**
 - [ ] Ruta y hora de llegada a Campo Marte resueltas
 
-## DOMINGO 13 — salida 6:15 am
-- [ ] **4:00** Despertar · LMNT en 500 ml de agua
-- [ ] **4:15** Desayuno (104 g): 2 panes blancos + 2 cdas de miel + plátano + medio vaso de jugo
-- [ ] **5:00** Salir al evento
-- [ ] **5:45** Maurten CAF 100
-- [ ] **6:00** Movilidad y activación
-- [ ] **6:15** SALIDA
+## DOMINGO 13 — salida 6:45 am
+- [ ] **4:10** Despertar · LMNT en 500 ml de agua
+- [ ] **4:30** Desayuno (104 g): 2 panes blancos + 2 cdas de miel + plátano + medio vaso de jugo
+- [ ] **5:15** Salir al evento
+- [ ] **6:15** Maurten CAF 100
+- [ ] **6:25** Movilidad y activación
+- [ ] **6:45** SALIDA
