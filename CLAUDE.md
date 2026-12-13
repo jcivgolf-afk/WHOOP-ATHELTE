@@ -241,10 +241,12 @@ Meta de fondo: convertirse en un "súper atleta", siempre con el golf como prior
   40 km de caminata en las piernas y un viaje de por medio. **La meta final se decide el 12 de diciembre**,
   viendo cómo salió del torneo. Rango honesto: **2:00–2:10**, con sub 2 todavía vivo si el ensayo sale
   limpio. Lo bueno del choque: los 6 días en León a 1,800 m son aclimatación real para los 2,240 de CDMX.
-- **La meta se decide con el ensayo del 5 de diciembre** (14 km, los últimos 3 a 5:40):
-  - Si los km 14–16 a 5:40 se sienten controlados y el pulso no pasa de 175 → salir a buscar sub 2
-    (km 1–5 a 5:50, km 6–15 a 5:40, km 16–21 lo que quede).
-  - Si no → salir a 6:00/km y apuntar a 2:05–2:10. Es un gran resultado en altitud y primer medio.
+- **DECISIÓN TOMADA (12 dic): corre el PLAN B, 6:00/km, meta 2:05–2:10.**
+  El trote de activación del sábado en CDMX, a 2,275 m, le dio **FC 151–154 a ritmo de 6:30–7:00/km**.
+  A nivel del mar ese mismo ritmo le daba 144: **la altitud le cuesta 7 a 10 latidos**. Con esa relación,
+  6:00/km le va a sentar en 165–170 y 5:41/km (el sub 2) le pediría 175–180 sostenidos dos horas.
+  No es sostenible en un primer medio maratón.
+- **El sub 2 se guarda para la primavera, a nivel del mar**, con 3 o 4 meses más de Z2 de verdad.
 - Plan día por día: `data/plan.csv`.
 
 ### Equipo y combustible de carrera (todo ya probado o por probar antes del 13)
