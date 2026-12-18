@@ -118,4 +118,4 @@ fecha,dia,recuperacion,estado,hrv,fc_reposo,spo2,temp_piel,esfuerzo,fc_prom,fc_m
 2026-12-14,lun,38,amarillo,115,57,93.6,33.5,20.2,88,161,4909,14864,5.88,6.23,1.39,1.58,2.91,0.36,60,44,98,15.2,walking + walking + walking + walking,184
 2026-12-15,mar,2,rojo,21,79,91.0,34.9,13.9,90,152,2164,6450,5.14,5.31,1.66,2.06,1.43,0.17,19,28,97,16.8,hiit + activity + activity + activity + activity + hiit + activity,572
 2026-12-16,mie,70,verde,143,53,91.1,33.0,8.4,66,138,1862,5611,8.23,8.47,1.66,2.89,3.68,0.24,75,41,97,15.5,activity + activity + hiit + activity + golf,149
-2026-12-17,jue,80,verde,150,50,93.7,32.5,11.8,69,146,2319,10558,10.06,10.91,1.64,3.12,5.3,0.85,80,46,92,14.8,activity + walking + activity,126
+2026-12-17,jue,80,verde,150,50,93.7,32.5,11.9,69,146,2339,10991,10.06,10.91,1.64,3.12,5.3,0.85,80,46,92,14.8,activity + walking + activity,126
